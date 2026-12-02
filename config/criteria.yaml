@@ -1,0 +1,33 @@
+# Comparative criteria (research document, Section 4.2.1).
+# Weights are NOT set here: they come from the AHP procedure (data/ahp_responses).
+criteria:
+  - id: C-01
+    name: Security and integrity
+    indicators: Resistance to evidence alteration, compromise of trust mechanisms, and architecture-specific security threats.
+    requirement_basis: [PITS-NFR-01, NDTP-NFR-02]
+    measurement: structured assessment
+  - id: C-02
+    name: Verification independence
+    indicators: Independence of evidence discovery, retrieval, validation, and long-term accessibility beyond mandatory requirements.
+    requirement_basis: [PITS-NFR-03, PITS-FR-09, NDTP-FR-09]
+    measurement: structured assessment
+  - id: C-03
+    name: Cost and sustainability
+    indicators: Three-year total cost of ownership, comprising initial implementation and annual operational expenditure.
+    requirement_basis: [deployment consideration]
+    measurement: quantitative (TCO)
+  - id: C-04
+    name: Performance and reliability
+    indicators: Evidence finalisation latency, workload handling, availability, and failure recovery.
+    requirement_basis: [NDTP-NFR-07, NDTP-NFR-09]
+    measurement: quantitative
+  - id: C-05
+    name: Governance and sovereignty
+    indicators: Institutional accountability, distribution of operational authority, infrastructure control, and authority over protocol changes.
+    requirement_basis: [NDTP-ORG-02, NDTP-ORG-06, NDTP-ORG-07]
+    measurement: structured assessment
+  - id: C-06
+    name: Integration and maintainability
+    indicators: Architectural compatibility, component complexity, modularity, and technical maintainability.
+    requirement_basis: [PITS-NFR-08, PITS-NFR-11, NDTP-NFR-14, NDTP-NFR-15]
+    measurement: structured assessment

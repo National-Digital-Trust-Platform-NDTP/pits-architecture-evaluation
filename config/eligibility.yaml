@@ -1,0 +1,11 @@
+# Eligibility criteria (research document, Section 3.4).
+# The PITS- prefix was added here; confirm each ID against the PITS System Architecture document.
+statuses: [Satisfied, Conditionally satisfied, Not satisfied, Undetermined]
+criteria:
+  - {id: EC-01, text: Supports cryptographic document integrity verification, basis: [PITS-FR-05, PITS-FR-10, PITS-NFR-01]}
+  - {id: EC-02, text: Provides tamper-evident registration evidence through blockchain anchoring, basis: [PITS-FR-07, PITS-FR-09]}
+  - {id: EC-03, text: Enables public verification without authentication, basis: [PITS-FR-08]}
+  - {id: EC-04, text: Enables independent discovery and verification of registration evidence, basis: [PITS-NFR-03]}
+  - {id: EC-05, text: Maintains traceability between documents, registry records, and verification evidence, basis: [PITS-NFR-05]}
+  - {id: EC-06, text: Supports authorised registration and rejection of illegitimate evidence, basis: [PITS-FR-11, PITS-NFR-04]}
+  - {id: EC-07, text: Preserves mandatory PITS registration and verification workflows, basis: ["PITS-FR-01 to PITS-FR-11"]}

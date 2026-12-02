@@ -1,0 +1,8 @@
+# Workload scenarios (research document, Section 4.3.3).
+# All values are null until BRIN provides figures or the team documents an explicit assumption.
+# Annual registrations: V = institutions x documents_per_institution_per_year.
+horizon_years: 3   # Stated study assumption; test 1 and 5 years in the sensitivity analysis.
+scenarios:
+  low:  {institutions: null, documents_per_institution_per_year: null, annual_growth: null, status: "TBD - pending BRIN input"}
+  base: {institutions: null, documents_per_institution_per_year: null, annual_growth: null, status: "TBD - pending BRIN input"}
+  high: {institutions: null, documents_per_institution_per_year: null, annual_growth: null, status: "TBD - pending BRIN input"}

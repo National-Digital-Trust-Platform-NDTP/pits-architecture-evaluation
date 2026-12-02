@@ -1,0 +1,21 @@
+# Value functions (research document, Section 4.2.2). Breakpoints are null until fixed
+# in the evaluation specification BEFORE candidate scoring and BEFORE the AHP session.
+# Lower-is-better indicators: value 100 at/below `best`, 0 at/above `worst`, linear between.
+# Performance indicators saturate: no extra value once `best` is reached.
+quantitative:
+  C-03:
+    indicator: three_year_tco
+    unit: EUR
+    direction: lower_is_better
+    best: null
+    worst: null
+  C-04:
+    indicators:
+      finalisation_latency: {unit: seconds, direction: lower_is_better, best: null, worst: null}
+      availability:         {unit: percent, direction: higher_is_better, worst: null, best: null}
+    internal_aggregation: null   # to be defined in the evaluation specification
+qualitative:
+  C-01: {method: anchored value levels, levels: null}
+  C-02: {method: anchored value levels, levels: null}
+  C-05: {method: anchored value levels, levels: null}
+  C-06: {method: anchored value levels, levels: null}

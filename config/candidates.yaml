@@ -1,0 +1,15 @@
+# Candidate architectures (research document, Section 3.2).
+# Anchoring configurations (AC-xx) are still to be defined in the research document.
+candidates:
+  - {id: A1, name: Ethereum Mainnet, type: Public Layer 1}
+  - {id: A2, name: Base Mainnet, type: Public Ethereum Layer 2 rollup}
+  - {id: A3, name: Polygon PoS, type: Public proof-of-stake network}
+  - {id: A4, name: Hyperledger Besu, type: Permissioned EVM consortium, note: "Mechanism for independent verification must be specified; EC-04 decides whether it works."}
+  - {id: A5, name: Hyperledger Fabric, type: Permissioned consortium, note: "Mechanism for external verifiability must be specified; EC-04 decides whether it works."}
+  - {id: A6, name: Hybrid Besu-Ethereum, type: Permissioned consortium with periodic Ethereum Mainnet anchoring}
+  - {id: A7, name: Non-blockchain baseline, type: Digitally signed registry with independently witnessed transparency log, note: "Scored for reference; excluded from the blockchain ranking."}
+
+anchoring_configurations:
+  - {id: AC-01, name: Individual calldata anchoring (current PITS), status: existing baseline, note: "Zero-value self-transfer with VALUE:<sha256> in calldata."}
+  - {id: AC-02, name: Registry contract with indexed events, status: to be defined}
+  - {id: AC-03, name: Batched Merkle-root anchoring, status: to be defined}

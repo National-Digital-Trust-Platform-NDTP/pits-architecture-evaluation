@@ -1,0 +1,23 @@
+# Secrets: never commit these
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+secrets/
+keystore/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated results (commit only final, reviewed outputs)
+results/*
+!results/.gitkeep
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
