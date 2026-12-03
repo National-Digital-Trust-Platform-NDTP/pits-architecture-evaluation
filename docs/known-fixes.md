@@ -30,3 +30,11 @@ Chapters 1-4 are frozen except for these items.
 - Add functional equivalents of AC-02 and AC-03 for A5 (chaincode) and A7 (signed checkpoint) in Chapter 3.
 - Define the evidence grades (A to D) and say that grade C includes authoritative external documentation.
 - Add to the final document that Base, Polygon PoS, Besu and the hybrid rest on EVM-compatibility transfer from Anvil and Sepolia evidence.
+
+## Found in M3 (apply in the final revision)
+- Chapter 4: state that candidates are scored per anchoring configuration and ranked by their best configuration; A7 is reported beside the ranking.
+- Define the L0 to L4 value levels, the mean aggregation of indicators, the range rule (lower, upper, midpoint for ranking) and the overlap test for a definitive preference.
+- List the four C-04 indicators and their aggregation (mean); the config previously held only latency and availability.
+- Define plausible, material and robust as in `config/workload_scenarios.yaml`; state that SMAA is not used.
+- Give the value-function breakpoints with their justification, and state that they and the scenarios are research assumptions fixed before the AHP session.
+- PITS-NFR-03 asks for cross-checkable consistency, not independence; justify the mandatory EC-04 treatment on another basis (the working decision).

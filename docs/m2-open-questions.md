@@ -41,3 +41,10 @@ Grouped by the route that can resolve them. "Could change the recommendation" me
 ## Additional experiments (only where essential to the selection decision)
 - None are needed to complete the screening.
 - Q17: executed behaviour on Base, Polygon PoS or Besu (for example AC-02 on a testnet) is optional. Run it only if Chapter 4 requires executed behaviour per platform or if Q8 stays inconclusive after analysis.
+
+## M3 inputs to confirm with BRIN (research assumptions until confirmed)
+- Q18: Expected institutions, documents per institution per year and growth (`config/workload_scenarios.yaml`).
+- Q19: Acceptable three-year budget range for the evidence layer (EUR 5,000 and 150,000 assumed).
+- Q20: Acceptable registration finality delay and availability target (60 s to 1 hour; 99.0% to 99.9% assumed).
+- Q21: AHP respondents and perspectives; none chosen yet.
+- Q14 update: the requirement IDs exist in `docs/pits-requirements.md`; the version and the check against the PITS System Architecture document remain open.
