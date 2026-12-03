@@ -26,29 +26,29 @@ The ranking therefore orders conditionally eligible candidates. It does not sele
 
 | Rank | Candidate | Status | Best configuration | Score (midpoint) | Score range | Open eligibility conditions |
 |---|---|---|---|---|---|---|
-| 1 | A1 | conditionally eligible | A1/AC-01 | 76.3 | 63.3 to 89.3 | EC-04; EC-06; EC-07 |
-| 2 | A3 | conditionally eligible | A3/AC-01 | 68.2 | 55.5 to 80.9 | EC-02; EC-04; EC-06; EC-07 |
+| 1 | A1 | conditionally eligible | A1/AC-01 | 77.3 | 64.3 to 90.3 | EC-04; EC-06; EC-07 |
+| 2 | A3 | conditionally eligible | A3/AC-01 | 68.7 | 55.5 to 82.0 | EC-02; EC-04; EC-06; EC-07 |
 | 3 | A2 | conditionally eligible | A2/AC-01 | 67.9 | 53.8 to 82.0 | EC-02; EC-04; EC-06; EC-07 |
-| 4 | A4 | conditionally eligible | A4/AC-01 | 62.6 | 43.0 to 82.2 | EC-02; EC-03; EC-04; EC-07 |
-| 5 | A6 | conditionally eligible | A6/AC-02+AC-01 | 55.6 | 30.7 to 80.6 | EC-02; EC-03; EC-04; EC-06; EC-07 |
+| 4 | A4 | conditionally eligible | A4/AC-01 | 61.3 | 41.0 to 81.6 | EC-02; EC-03; EC-04; EC-07 |
+| 5 | A6 | conditionally eligible | A6/AC-02+AC-01 | 54.4 | 28.7 to 80.0 | EC-02; EC-03; EC-04; EC-06; EC-07 |
+| (5) | A7 | comparative reference | A7/eq | 55.0 | 31.2 to 78.8 |  |
 | (6) | A5 | eligibility undetermined | A5/AC-02eq | 49.0 | 26.1 to 71.9 | EC-02; EC-03; EC-04 (Undetermined); EC-07 |
-| (6) | A7 | comparative reference | A7/eq | 55.0 | 31.2 to 78.8 |  |
 
 Per-criterion values of each candidate's best configuration (midpoints):
 
 | Candidate (best configuration) | C-01 | C-02 | C-03 | C-04 | C-05 | C-06 |
 |---|---|---|---|---|---|---|
-| A1 (A1/AC-01) | 83.3 | 75.0 | 89.6 | 62.8 | 50.0 | 96.9 |
+| A1 (A1/AC-01) | 83.3 | 75.0 | 89.6 | 62.8 | 56.2 | 96.9 |
 | A2 (A2/AC-01) | 54.2 | 71.8 | 99.7 | 62.8 | 25.0 | 93.8 |
-| A3 (A3/AC-01) | 54.2 | 65.6 | 99.7 | 64.7 | 31.2 | 93.8 |
-| A4 (A4/AC-01) | 41.6 | 40.6 | 76.8 | 60.2 | 75.0 | 81.2 |
+| A3 (A3/AC-01) | 54.2 | 65.6 | 99.7 | 64.7 | 34.4 | 93.8 |
+| A4 (A4/AC-01) | 41.6 | 40.6 | 69.1 | 60.2 | 75.0 | 81.2 |
 | A5 (A5/AC-02eq) | 37.5 | 31.2 | 55.4 | 63.7 | 71.9 | 34.4 |
-| A6 (A6/AC-02+AC-01) | 50.0 | 56.2 | 70.5 | 47.8 | 68.8 | 40.6 |
+| A6 (A6/AC-02+AC-01) | 50.0 | 56.2 | 62.8 | 47.8 | 68.8 | 40.6 |
 | A7 (A7/eq) | 37.5 | 40.6 | 86.3 | 53.1 | 78.1 | 34.4 |
 
 Reading:
-- A1 leads the reference ranking by about 8 points. Its score range (63.3 to 89.3) overlaps with every other candidate, so **the reference result is not a definitive preference**.
-- A1 leads on C-01 (security), C-02 (verification independence) and C-06 (maintainability); it is about 10 points below A2 and A3 on cost (C-03); it trails A4 and A7 by 25 to 28 points on C-05 (governance and sovereignty).
+- A1 leads the reference ranking by about 9 points. Its score range (64.3 to 90.3) overlaps with every other candidate, so **the reference result is not a definitive preference**.
+- A1 leads on C-01 (security), C-02 (verification independence) and C-06 (maintainability); it is about 10 points below A2 and A3 on cost (C-03); it trails A4 and A7 by 19 to 22 points on C-05 (governance and sovereignty).
 - C-04 barely separates the candidates (47.8 to 64.7 at midpoint).
 - A4 and A6 pay for governance with lower security, independence, cost and maintainability values.
 
@@ -58,23 +58,23 @@ Overall, over the 441 runs:
 
 | Candidate | Leader share | Top-2 share | Mean rank |
 |---|---|---|---|
-| A1 | 90% | 93% | 1.18 |
-| A2 | 2% | 25% | 2.95 |
-| A3 | 5% | 63% | 2.52 |
-| A4 | 3% | 15% | 3.69 |
-| A6 | 0% | 4% | 4.66 |
+| A1 | 92% | 95% | 1.12 |
+| A2 | 1% | 25% | 2.97 |
+| A3 | 4% | 64% | 2.43 |
+| A4 | 2% | 13% | 3.75 |
+| A6 | 0% | 3% | 4.72 |
 
 **Weights.** A1 leads in most weight scenarios and always when security is prioritised. The cost and governance priorities are the only ones that weaken it.
 
 | Weight scenario (63 runs each) | Leader share |
 |---|---|
-| equal | A1 94%, A2 2%, A3 5% |
+| equal | A1 94%, A3 6% |
 | priority_security | A1 100% |
-| priority_verification_independence | A1 95%, A2 5% |
-| priority_cost | A1 75%, A2 8%, A3 18% |
-| priority_performance | A1 94%, A3 6% |
-| priority_governance | A1 76%, A4 24% |
-| priority_maintainability | A1 94%, A2 2%, A3 5% |
+| priority_verification_independence | A1 97%, A2 3% |
+| priority_cost | A1 76%, A2 6%, A3 18% |
+| priority_performance | A1 100% |
+| priority_governance | A1 84%, A4 16% |
+| priority_maintainability | A1 95%, A3 5% |
 
 **Workload.** The leader is stable at low and base workload. At high workload Ethereum fee exposure on per-document anchoring lowers A1's C-03 value and A2, A3 and A4 take some runs.
 
@@ -82,50 +82,50 @@ Overall, over the 441 runs:
 |---|---|
 | low | A1 98%, A4 2% |
 | base | A1 95%, A3 3%, A4 2% |
-| high | A1 76%, A2 7%, A3 11%, A4 6% |
+| high | A1 84%, A2 4%, A3 10%, A4 3% |
 
-**Horizon.** Longer horizons add fee and operating cost; the first-place share of A1 falls from 95% at one year to 86% at five years.
+**Horizon.** Longer horizons add fee and operating cost; the first-place share of A1 falls from 95% at one year to 90% at five years.
 
 | Horizon in years (147 runs each) | Leader share |
 |---|---|
 | 1 | A1 95%, A3 2%, A4 3% |
-| 3 | A1 88%, A2 3%, A3 6%, A4 3% |
-| 5 | A1 86%, A2 4%, A3 6%, A4 3% |
+| 3 | A1 92%, A2 1%, A3 5%, A4 2% |
+| 5 | A1 90%, A2 3%, A3 5%, A4 2% |
 
-**Cost assumptions and uncertain values.** With the cheapest cost level A1 leads every run; with the highest cost level its lead falls to 76% (A2, A3 and A4 take the rest). Dutch labour cost changes little (A1 leads 98% of those runs). At the lower bounds of all criteria A3 and A2 lead 19% of the runs; at the upper bounds A4 leads 14%.
+**Cost assumptions and uncertain values.** With the cheapest cost level A1 leads every run; with the highest cost level its lead falls to 81% (A2, A3 and A4 take the rest). Dutch labour cost changes little (A1 leads 98% of those runs). At the lower bounds of all criteria A3 and A2 lead 11% of the runs; at the upper bounds A4 leads 14%.
 
 | Value variant (63 runs each) | Leader share |
 |---|---|
-| mid | A1 89%, A2 3%, A3 3%, A4 5% |
+| mid | A1 94%, A2 2%, A3 5% |
 | tco_low | A1 100% |
-| tco_base | A1 97%, A3 2%, A4 2% |
-| tco_high | A1 76%, A2 10%, A3 11%, A4 3% |
+| tco_base | A1 98%, A3 2% |
+| tco_high | A1 81%, A2 6%, A3 11%, A4 2% |
 | tco_eu | A1 98%, A3 2% |
-| all_lower | A1 81%, A2 3%, A3 16% |
+| all_lower | A1 89%, A2 2%, A3 10% |
 | all_upper | A1 86%, A4 14% |
 
-**One-at-a-time sweep (equal weights otherwise).** The leader changes only at the extremes: A3 leads when the C-03 weight reaches about 0.55 (0.50 still A1), and A4 leads when the C-05 weight reaches about 0.50 (0.45 still A1). No other single weight, up to 0.60, changes the leader.
+**One-at-a-time sweep (equal weights otherwise).** The leader changes only at the extremes: A3 leads when the C-03 weight reaches 0.60 (0.55 still A1), and A4 leads when the C-05 weight reaches 0.60 (0.55 still A1). No other single weight, up to 0.60, changes the leader.
 
 **Rank stability and reversals.** Every pair of candidates reverses in at least some runs. The shares below are the share of runs with the first candidate above the second.
 
 | Pair | Share of runs with the first above the second | Minority order |
 |---|---|---|
-| A1 vs A2 | 95% | 5% |
-| A1 vs A3 | 93% | 7% |
-| A1 vs A4 | 97% | 3% |
-| A1 vs A6 | 98% | 2% |
-| A2 vs A3 | 28% | 28% |
-| A2 vs A4 | 84% | 16% |
+| A1 vs A2 | 96% | 4% |
+| A1 vs A3 | 95% | 5% |
+| A1 vs A4 | 98% | 2% |
+| A1 vs A6 | 99% | 1% |
+| A2 vs A3 | 25% | 25% |
+| A2 vs A4 | 85% | 15% |
 | A2 vs A6 | 88% | 12% |
-| A3 vs A4 | 83% | 17% |
-| A3 vs A6 | 86% | 14% |
+| A3 vs A4 | 87% | 13% |
+| A3 vs A6 | 90% | 10% |
 | A4 vs A6 | 95% | 5% |
 
-A1 is above each rival in 93% to 98% of the runs. The A2 vs A3 order is the least stable: A3 is above A2 in 72% of the runs. A4 is above A6 in 95%.
+A1 is above each rival in 95% to 99% of the runs. The A2 vs A3 order is the least stable: A3 is above A2 in 75% of the runs. A4 is above A6 in 95%.
 
-**Definitive preference.** Across the equal-weight and six priority weight sets and the three workloads (21 comparisons of score ranges), only one pair has non-overlapping ranges: A1 over A6 under the maintainability priority at low workload. In every other case no candidate is definitively preferred.
+**Definitive preference.** Across the equal-weight and six priority weight sets and the three workloads (21 comparisons of score ranges), only one pair has non-overlapping ranges: A1 over A6 under the maintainability priority, at low and at base workload (2 of 21). In every other case no candidate is definitively preferred.
 
-**Configuration.** Where A1 leads (395 of 441 runs), its best configuration is AC-01 in 342 runs, AC-02 in 45 (mostly under the security priority) and AC-03 in 8. The choice of anchoring configuration is therefore a separate open decision: AC-02 gains security and independence value, AC-01 gains cost and maintainability value, and AC-03 caps fee exposure at high volume.
+**Configuration.** Where A1 leads (407 of 441 runs), its best configuration is AC-01 in 349 runs, AC-02 in 45 (mostly under the security priority) and AC-03 in 13. The choice of anchoring configuration is therefore a separate open decision: AC-02 gains security and independence value, AC-01 gains cost and maintainability value, and AC-03 caps fee exposure at high volume.
 
 ## 5. Contingencies from unresolved decisions
 
@@ -133,40 +133,41 @@ Some unresolved conditions remove a whole family of candidates (the legal regist
 
 | Weights | If A1 to A3 are excluded | If A4 and A6 are excluded |
 |---|---|---|
-| equal | A4>A6 (margin 7.0) | A1>A3>A2 (margin 8.1) |
-| priority_security | A4>A6 (margin 2.7) | A1>A3>A2 (margin 14.0) |
-| priority_cost | A4>A6 (margin 6.8) | A1>A3>A2 (margin 3.0) |
-| priority_governance | A4>A6 (margin 6.8) | A1>A3>A2 (margin 11.1) |
+| equal | A4>A6 (margin 7.0) | A1>A3>A2 (margin 8.6) |
+| priority_security | A4>A6 (margin 2.7) | A1>A3>A2 (margin 14.4) |
+| priority_cost | A4>A6 (margin 6.8) | A1>A3>A2 (margin 3.4) |
+| priority_governance | A4>A6 (margin 6.8) | A1>A3>A2 (margin 12.3) |
 
 If the public-chain family is excluded by a legal or institutional decision (L-03, L-07, L-10 or L-11 resolved against public chains), A4 leads A6 in every weight scenario, by a margin of 0.7 to 16.4 points. If no consortium of independent operators can be formed (Q12), A1 leads and the order of A2 and A3 depends on the weights.
 
 ## 6. Trade-offs and the conditions under which each leader becomes preferable
 
-- **A1 (Ethereum Mainnet)** is preferable in the reference case and in 90% of the runs. It trades governance (C-05 about 50) and exposure to fee level and foreign dependency for the highest security, independence and maintainability values. It stays the leader as long as the cost weight stays below about 0.55 and the governance weight below about 0.50, and unless high workload meets a high fee level on per-document anchoring (AC-01 or AC-02). On the M5 TCO model Ethereum with AC-02 costs more than Besu above a gas price of about 17 gwei at the base workload and about 1.7 gwei at the high workload (AC-01: about 35 and 3.4 gwei); AC-03 removes this exposure.
-- **A3 (Polygon PoS)** leads when cost dominates (weight about 0.55 or more) or in high-workload runs with pessimistic fees or bounds. Its C-05 value is low (31.2; only A2 is lower, R-04), which is why it mostly stays second.
+- **A1 (Ethereum Mainnet)** is preferable in the reference case and in 92% of the runs. It trades governance (C-05 about 56) and exposure to fee level and foreign dependency for the highest security, independence and maintainability values. It stays the leader as long as the cost weight and the governance weight each stay below about 0.60, and unless high workload meets a high fee level on per-document anchoring (AC-01 or AC-02). On the M5 TCO model Ethereum with AC-02 costs more than Besu above a gas price of about 20 gwei at the base workload and about 2.0 gwei at the high workload (AC-01: about 42 and 4.0 gwei; four Besu validators); AC-03 removes this exposure.
+- **A3 (Polygon PoS)** leads when cost dominates (weight about 0.60 or more) or in high-workload runs with pessimistic fees or bounds. Its C-05 value is low (34.4; only A2 is lower, R-04), which is why it mostly stays second.
 - **A2 (Base)** leads only in a few high-workload runs (pessimistic fees or bounds, or the cost and verification-independence priorities). It has the lowest C-05 value of the ranked candidates (25.0: a single sequencer and an upgrade council, R-04).
-- **A4 (Besu consortium)** becomes preferable when governance weighs about 0.50 or more, when all criteria sit at their upper bounds, in the high-workload governance-priority runs, and whenever public chains are excluded. Its value depends on forming a consortium of at least four independent operators (U-06, Q12) and on a consortium-published read path (EC-03, EC-04).
+- **A4 (Besu consortium)** becomes preferable when governance weighs about 0.60 or more, when all criteria sit at their upper bounds, in the high-workload governance-priority runs, and whenever public chains are excluded. Its value depends on forming a consortium of at least four independent operators (U-06, Q12) and on a consortium-published read path (EC-03, EC-04).
 - **A6 (hybrid)** never leads: it adds the Ethereum checkpoint cost and complexity to the consortium cost and does not reach A4's value on C-06 (A6 below A4 in 95% of the runs).
-- **A5 (Fabric)** cannot be ranked: its EC-04 is Undetermined (non-member read and verification path). Even if resolved favourably, its midpoint score (49.0) is below A4's (62.6).
+- **A5 (Fabric)** cannot be ranked: its EC-04 is Undetermined (non-member read and verification path). Even if resolved favourably, its midpoint score (49.0) is below A4's (61.3).
 - **A7 (reference)** scores 55.0 with a wide range (31.2 to 78.8). It leads on C-05 and is cheap, but its security and independence values depend on the witness set and key custody (U-11), which are undecided.
 
 ## 7. Provisional, conditional recommendation
 
 The evidence supports a **provisional leading candidate, not a selection**: no candidate is confirmed eligible, no score range separates A1 from its rivals in the reference case, and the weights are not stakeholder weights.
 
-1. **Provisional leader: A1, Ethereum Mainnet.** It leads in 90% of the sensitivity runs, in the reference ranking and in 100% of the security-priority runs. Keep AC-01 (the current PITS) as the working configuration and treat AC-02 as the upgrade if stronger security and independence are wanted; use AC-03 if the document volume or the fee level makes per-document fees unacceptable.
+1. **Provisional leader: A1, Ethereum Mainnet.** It leads in 92% of the sensitivity runs, in the reference ranking, in 100% of the security-priority runs, and in 88% of the runs under weakest-link aggregation of C-01 and C-02 (`docs/m1-m6-validation.md`).
 2. **The recommendation holds only if:** (a) BRIN legal counsel confirms that anchoring a document hash on a foreign public ledger is compatible with the GR 71/2019 localisation rule and the PDP Law (L-03, L-10, L-11), and that a state institution may buy and hold ETH for gas (L-07); (b) trust parameters are published outside PITS (EC-04, U-01); (c) key governance is decided (EC-06, U-02); (d) EC-07 is closed by existing evidence.
-3. **Fallback: A4, Hyperledger Besu consortium**, with AC-01, if any of the legal questions in (a) is resolved against public chains, or if BRIN weights governance and sovereignty as the dominant criterion. A4 also needs a consortium of at least four independent operators.
-4. **Do not select** among A1, A2 and A3 on the current evidence alone when cost dominates the weighting at high workload; A2 and A3 are close and the ranges overlap.
-5. **Not recommended on the evidence:** A6 (never leads), A5 (eligibility undetermined). A7 stays the comparative reference.
-6. **Decisions that would change the result:** the legal answers in (a), the stakeholder weights (AHP), the BRIN volumes (Q18), the cost budget (Q19), and the consortium decision (Q12).
+3. **Anchoring configuration: AC-01 and AC-02 are not separated.** At equal weights A1/AC-01 scores 77.3 and A1/AC-02 73.4 (AC-03 68.9); the ranges overlap, so a preference is not established in any of the 63 combinations of weights, workload and horizon tested. AC-01 (the current PITS) is best in 54 of 63. AC-02 is best under the security priority (6 cases), overtakes AC-01 when the C-01 weight reaches 0.44 (C-02: 0.63), and is marginally best under weakest-link aggregation (66.0 against 65.5). AC-03 is best only under the cost priority at high workload and overtakes AC-01 when the C-03 weight reaches 0.65. Use AC-01 as the working configuration; choose AC-02 if security and verification independence are weighted dominantly or if EC-06 is settled by on-chain registrar governance; choose AC-03 if volume and fees dominate.
+4. **Fallback: A4, Hyperledger Besu consortium**, with AC-01, if any of the legal questions in (a) is resolved against public chains, or if BRIN weights governance and sovereignty as the dominant criterion. A4 also needs a consortium of at least four independent operators.
+5. **Do not select** among A1, A2 and A3 on the current evidence alone when cost dominates the weighting at high workload; A2 and A3 are close and the ranges overlap.
+6. **Not recommended on the evidence:** A6 (never leads), A5 (eligibility undetermined). A7 stays the comparative reference.
+7. **Decisions that would change the result:** the legal answers in (a), the stakeholder weights (AHP), the BRIN volumes (Q18), the cost budget (Q19), and the consortium decision (Q12).
 
 ## 8. Methodological clarifications for the final revision (Chapters 1 to 4 stay frozen)
 
 - State that the ranking set contains only confirmed or conditionally eligible candidates, that confirmed and conditional candidates are reported separately, that no candidate was confirmed eligible, and that candidates with an Undetermined criterion are scored but not ranked.
 - State that A7 is reported beside the ranking.
 - State that the reference weights are equal and non-stakeholder-validated, and that the AHP exercise was not carried out within the study period; list the AHP-based ranking as future work and give the loader.
-- Define the priority scenarios: the named criterion has weight 0.40 and the others 0.12 (`config/weight_scenarios.yaml`). **If the M3 specification fixes another share or other scenarios, change that file and rerun; the code does not change.**
+- Define the priority scenarios: the named criterion has weight 0.40 and the others 0.12 (`config/weight_scenarios.yaml`). The M3 specification fixes no such scenarios; it fixes the one-at-a-time sweep from 0.05 to 0.60, which the analysis also runs. The 0.40 share is therefore a research assumption added in M6.
 - Define the ranking value as the midpoint of the lower and upper bounds, the unit of ranking as the best configuration, and the overlap test.
 - C-04 is evaluated against the peak rate of the high scenario for all workload scenarios, so the workload sensitivity acts on C-03 only.
 - The horizon test applies the three-year C-03 breakpoints unchanged to the one- and five-year cost.

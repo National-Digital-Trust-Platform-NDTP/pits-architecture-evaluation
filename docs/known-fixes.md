@@ -51,3 +51,12 @@ Chapters 1-4 are frozen except for these items.
 - Define the ranking value (midpoint of the bounds), the unit of ranking (best anchoring configuration) and the overlap test for a definitive preference.
 - C-04 is evaluated against the high-scenario peak rate for all workloads, so workload sensitivity acts on C-03 only; the horizon test (1 and 5 years) applies the three-year C-03 breakpoints unchanged.
 - The legal questions in `data/regulatory-register.csv` are outside the eligibility matrix and enter M6 only as contingencies (public chains excluded, consortium not formed).
+
+## Found in the M1-M6 validation (apply in the final revision; details in `docs/m1-m6-validation.md`)
+- Chapter 4: C-03 enters the ranking as the midpoint of the values at the low and high cost levels (M6 reference). M3 section 3 says the base-level TCO drives the ranking; those values are reported beside it (variant `tco_base`). The order and the leader are the same under both.
+- Chapter 4: state the M4 combination rules (S3, V1, V3, V4 take the lower of platform and anchoring part; A6 takes the higher of its two routes) and that the priority share 0.40 is an M6 research assumption (M3 fixes only the 0.05 to 0.60 sweep).
+- Chapter 4: G4 is applied with the M3 anchors as written (an external body under a documented public process with notice is L2). The M5 reading, which scored an open public process as L1, was withdrawn.
+- Chapter 4: A4 and A6 use four validators at base and four to seven in the range, as M3 section 5 states.
+- Chapter 5: by the M3 definition A1 is not robust. Reversal points: C-03 weight 0.60 (A3 leads), C-05 weight 0.60 (A4 leads), and the high cost level (A1 leads 81% of those runs). Report them with these values.
+- Chapter 5: A1 + AC-01 is not separated from A1 + AC-02: the ranges overlap in every case tested; AC-02 is best under the security priority and overtakes at a C-01 weight of 0.44; under weakest-link aggregation of C-01 and C-02 AC-02 is marginally best. Report the anchoring configuration as an open decision tied to EC-06.
+- Chapter 5: the M3 sensitivities that were run are weights, workload, horizon, cost levels, rating bounds, weakest link and C-03 breakpoints. Growth, operating cost, batch size, verifications per document and validator count were not run one at a time; the cost levels and workload scenarios bound them (limitation).

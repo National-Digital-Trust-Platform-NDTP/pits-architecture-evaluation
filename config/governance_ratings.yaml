@@ -4,7 +4,7 @@
 # Status: provisional, single rater, rule-based. Each rating is [low, high, conditions, evidence, rationale].
 # low = unresolved conditions fail, high = they hold. Levels L0-L4 = 0,25,50,75,100 (higher = more accountable,
 # more distributed, more BRIN control). Ratings are platform-level: the anchoring configuration does not change them.
-# Reading of G4: authority held by BRIN or by an accountable party BRIN belongs to, over changes that affect evidence validity.
+# Reading of G4: the M3 anchors apply as written: L4 BRIN or a consortium with a BRIN vote or veto; L2 an external body under a documented public process with notice; L0 unilateral change without a documented process.
 # C-05 = mean of the four indicator values. No weights, no ranking.
 levels: {L0: 0, L1: 25, L2: 50, L3: 75, L4: 100}
 conditions:
@@ -23,7 +23,7 @@ platform:
     G1: [1, 2, "R-08",        "E-067",        "No legal entity answers for the protocol; BRIN is accountable only for its own anchoring and key."]
     G2: [3, 4, "",            "E-067;E-068",  "No single party controls inclusion; block capacity is set by validator signalling."]
     G3: [1, 3, "R-02;R-06",   "E-067;E-086",  "BRIN holds its signing key and verifier; chain and RPC access are external and foreign."]
-    G4: [1, 1, "",            "E-067",        "Open EIP process; BRIN has no authority over protocol changes."]
+    G4: [2, 2, "",            "E-067",        "Open EIP process with public notice; an external body decides and BRIN has no vote (M3 anchor L2)."]
   A2:
     G1: [1, 2, "R-04;R-06",   "E-070;E-071",  "An identifiable operator exists but there is no contract with BRIN; recourse terms unknown."]
     G2: [0, 2, "R-04",        "E-070;E-071",  "A single sequencer produces blocks; a Security Council can override the proof system."]
@@ -33,7 +33,7 @@ platform:
     G1: [1, 2, "R-04;R-06",   "E-074;E-089",  "Project and validators are identifiable but there is no contract with BRIN."]
     G2: [1, 2, "R-04",        "E-074;E-109",  "About 105 validators (secondary source); two finalisation halts show shared dependencies."]
     G3: [1, 2, "R-02;R-06",   "E-075;E-089",  "Public RPC is not a production path; BRIN would depend on a provider."]
-    G4: [0, 1, "R-04",        "E-074;E-075",  "Changes follow the project's PIP process; BRIN has no authority."]
+    G4: [0, 2, "R-04",        "E-074;E-075",  "Changes follow the documented PIP process (M3 anchor L2); the lower bound applies if governance cannot be verified (R-04)."]
   A4:
     G1: [2, 4, "R-03",        "E-076",        "Accountability rests on the consortium agreement and its legal entity."]
     G2: [1, 4, "R-03",        "E-076",        "Needs at least four independent validator operators; a BRIN-run majority is one operator in practice."]

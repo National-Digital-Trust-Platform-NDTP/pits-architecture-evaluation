@@ -77,11 +77,11 @@ effort:
     AC-03: {implementation: [25, 40, 60], maintenance: [8, 12, 20]}
     none:  {implementation: [0, 0, 0],    maintenance: [0, 0, 0]}
 nodes:
-  # BRIN-operated virtual machines, [low, base, high]. A4 and A6: validators run by BRIN plus one read node (U-23).
+  # Virtual machines, [low, base, high]. A4 and A6: at least four validators (M3 section 5: base 4, range 4 to 7) plus read access (U-23); all counted as BRIN-hosted, which is conservative.
   # A5: orderers, peers, certificate authority and one gateway service. Partner-operated nodes are not counted (U-06).
-  A4: [2, 3, 5]
+  A4: [4, 4, 7]
   A5: [4, 6, 9]
-  A6: [2, 3, 5]
+  A6: [4, 4, 7]
   A7: [1, 2, 3]
 batcher_small_vm: [0, 1, 1]   # extra small VM for AC-03 batcher and bundle store, all candidates
 configs:

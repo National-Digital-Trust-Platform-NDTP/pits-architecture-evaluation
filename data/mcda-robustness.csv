@@ -1,0 +1,7 @@
+check,setting,equal_weight_ranking,a1_best_config,a1_score,leader_share_A1,leader_share_A2,leader_share_A3,leader_share_A4,leader_share_A6
+reference,"mean aggregation, breakpoints 5,000 and 150,000",A1>A3>A2>A4>A6,A1/AC-01,77.3,0.923,0.014,0.041,0.023,0.0
+weakest_link,minimum of indicators for C-01 and C-02,A1>A3>A2>A4>A6,A1/AC-02,66.0,0.884,0.0,0.082,0.034,0.0
+breakpoints,C-03 breakpoints shifted -50%,A1>A3>A2>A4>A6,A1/AC-01,75.3,0.88,0.025,0.079,0.016,0.0
+breakpoints,C-03 breakpoints shifted -25%,A1>A3>A2>A4>A6,A1/AC-01,76.7,0.902,0.016,0.059,0.023,0.0
+breakpoints,C-03 breakpoints shifted +25%,A1>A3>A2>A4>A6,A1/AC-01,77.7,0.932,0.007,0.041,0.02,0.0
+breakpoints,C-03 breakpoints shifted +50%,A1>A3>A2>A4>A6,A1/AC-01,78.0,0.934,0.009,0.036,0.02,0.0

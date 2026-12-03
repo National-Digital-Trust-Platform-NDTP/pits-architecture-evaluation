@@ -25,7 +25,7 @@ Gas units are measured: AC-01 23,800; AC-02 register 48,620 and deployment 308,3
 
 ## 3. Cost model and assumptions
 
-TCO = implementation + one-off fees + 3 x (hosting + RPC + maintenance) + fees by year. Fees follow the anchoring pattern: AC-01 one transaction per document; AC-02 one registry call per document plus one-off deployment; AC-03 min(365 / W, documents) roots per year with W = 7, 1, 1 days (low, base, high; U-24); A6 anchors checkpoints on Ethereum (52 or 365 per year, Q10) independent of document volume. Hosting uses BRIN-operated nodes only (A4 2/3/5, A5 4/6/9, A6 2/3/5, A7 1/2/3), AWS Jakarta list prices (E-091) and an overhead factor of 1.0/1.25/1.5 (assumed). Labour uses Indonesian pay (E-093) at about 30, 57 and 80 EUR per person-day. Effort in person-days is estimated from the component counts behind the M4 C-06 ratings (E-095) and must be replaced by BRIN estimates.
+TCO = implementation + one-off fees + 3 x (hosting + RPC + maintenance) + fees by year. Fees follow the anchoring pattern: AC-01 one transaction per document; AC-02 one registry call per document plus one-off deployment; AC-03 min(365 / W, documents) roots per year with W = 7, 1, 1 days (low, base, high; U-24); A6 anchors checkpoints on Ethereum (52 or 365 per year, Q10) independent of document volume. Hosting uses BRIN-operated nodes only (A4 4/4/7, A5 4/6/9, A6 4/4/7, A7 1/2/3; four validators at base and four to seven in the range, as fixed in M3 section 5), AWS Jakarta list prices (E-091) and an overhead factor of 1.0/1.25/1.5 (assumed). Labour uses Indonesian pay (E-093) at about 30, 57 and 80 EUR per person-day. Effort in person-days is estimated from the component counts behind the M4 C-06 ratings (E-095) and must be replaced by BRIN estimates.
 
 ## 4. Results
 
@@ -33,22 +33,22 @@ TCO in thousand EUR, base workload scenario:
 
 | Configuration | Low | Base | High | Base, EU labour | C-03 value (low to high, base) | C-05 value |
 |---|---|---|---|---|---|---|
-| A1/AC-01 | 0.8 | 5.0 | 35.1 | 11.5 | 79 to 100, 100 | 38 to 62 |
-| A1/AC-02 | 1.9 | 9.7 | 72.3 | 29.2 | 54 to 100, 97 | 38 to 62 |
-| A1/AC-03 | 1.8 | 8.0 | 17.3 | 39.3 | 92 to 100, 98 | 38 to 62 |
+| A1/AC-01 | 0.8 | 5.0 | 35.1 | 11.5 | 79 to 100, 100 | 44 to 69 |
+| A1/AC-02 | 1.9 | 9.7 | 72.3 | 29.2 | 54 to 100, 97 | 44 to 69 |
+| A1/AC-03 | 1.8 | 8.0 | 17.3 | 39.3 | 92 to 100, 98 | 44 to 69 |
 | A2/AC-01 | 0.5 | 3.3 | 5.7 | 12.7 | 100 to 100, 100 | 6 to 44 |
 | A2/AC-02 | 1.2 | 5.6 | 11.4 | 28.1 | 96 to 100, 100 | 6 to 44 |
 | A2/AC-03 | 2.0 | 8.4 | 16.2 | 42.6 | 92 to 100, 98 | 6 to 44 |
-| A3/AC-01 | 0.5 | 3.3 | 6.0 | 12.7 | 99 to 100, 100 | 19 to 44 |
-| A3/AC-02 | 1.2 | 5.6 | 11.8 | 28.1 | 95 to 100, 100 | 19 to 44 |
-| A3/AC-03 | 2.0 | 8.4 | 16.2 | 42.6 | 92 to 100, 98 | 19 to 44 |
-| A4/AC-01 | 8.8 | 23.5 | 68.3 | 95.2 | 56 to 97, 87 | 50 to 100 |
-| A4/AC-02 | 9.6 | 25.8 | 73.9 | 110.5 | 52 to 97, 86 | 50 to 100 |
-| A4/AC-03 | 10.3 | 28.6 | 78.9 | 125.1 | 49 to 96, 84 | 50 to 100 |
+| A3/AC-01 | 0.5 | 3.3 | 6.0 | 12.7 | 99 to 100, 100 | 19 to 50 |
+| A3/AC-02 | 1.2 | 5.6 | 11.8 | 28.1 | 95 to 100, 100 | 19 to 50 |
+| A3/AC-03 | 2.0 | 8.4 | 16.2 | 42.6 | 92 to 100, 98 | 19 to 50 |
+| A4/AC-01 | 13.8 | 27.1 | 85.7 | 98.8 | 44 to 94, 85 | 50 to 100 |
+| A4/AC-02 | 14.5 | 29.4 | 91.3 | 114.1 | 40 to 93, 83 | 50 to 100 |
+| A4/AC-03 | 15.3 | 32.3 | 96.3 | 128.7 | 37 to 93, 81 | 50 to 100 |
 | A5/AC-02eq | 16.9 | 43.6 | 122.4 | 167.4 | 19 to 92, 73 | 50 to 94 |
 | A5/AC-03eq | 17.7 | 46.4 | 127.3 | 182.0 | 16 to 91, 71 | 50 to 94 |
-| A6/AC-02+AC-01 | 10.7 | 29.4 | 84.7 | 133.7 | 45 to 96, 83 | 44 to 94 |
-| A6/AC-02+AC-03 | 11.5 | 32.2 | 89.7 | 148.2 | 42 to 96, 81 | 44 to 94 |
+| A6/AC-02+AC-01 | 15.7 | 33.0 | 102.2 | 137.3 | 33 to 93, 81 | 44 to 94 |
+| A6/AC-02+AC-03 | 16.5 | 35.9 | 107.1 | 151.9 | 30 to 92, 79 | 44 to 94 |
 | A7/eq | 5.2 | 16.1 | 44.5 | 66.7 | 73 to 100, 92 | 62 to 94 |
 
 Base fee and cost level across the three workload scenarios (thousand EUR):
@@ -64,22 +64,22 @@ Base fee and cost level across the three workload scenarios (thousand EUR):
 | A3/AC-01 | 1.7 | 3.3 | 3.3 |
 | A3/AC-02 | 4.0 | 5.6 | 5.6 |
 | A3/AC-03 | 6.8 | 8.4 | 8.4 |
-| A4/AC-01 | 23.5 | 23.5 | 23.5 |
-| A4/AC-02 | 25.8 | 25.8 | 25.8 |
-| A4/AC-03 | 28.6 | 28.6 | 28.6 |
+| A4/AC-01 | 27.1 | 27.1 | 27.1 |
+| A4/AC-02 | 29.4 | 29.4 | 29.4 |
+| A4/AC-03 | 32.3 | 32.3 | 32.3 |
 | A5/AC-02eq | 43.6 | 43.6 | 43.6 |
 | A5/AC-03eq | 46.4 | 46.4 | 46.4 |
-| A6/AC-02+AC-01 | 29.4 | 29.4 | 29.4 |
-| A6/AC-02+AC-03 | 32.2 | 32.2 | 32.2 |
+| A6/AC-02+AC-01 | 33.0 | 33.0 | 33.0 |
+| A6/AC-02+AC-03 | 35.9 | 35.9 | 35.9 |
 | A7/eq | 16.1 | 16.1 | 16.1 |
 
 Reading:
-- At base values the public chains cost about 3 to 10 thousand EUR, A7 about 16, A4 24 to 29, A6 29 to 32 and A5 44 to 46.
+- At base values the public chains cost about 3 to 10 thousand EUR, A7 about 16, A4 27 to 32, A6 33 to 36 and A5 44 to 46.
 - Workload matters only for per-transaction anchoring on Ethereum: A1/AC-02 rises from 3.9 to 52.7 thousand EUR between the low and high workload at base fees. AC-03 caps this (A1/AC-03 fees about 149 EUR over three years at base level).
 - Base and Polygon fees are negligible next to labour (E-098).
 - Consortium and A7 TCO does not depend on workload; it depends on node counts, labour rate and who operates the other nodes (Q12).
 - With Dutch labour cost the consortium and A7 candidates rise by a factor of 3 to 5 and the public chains by 2 to 5, so labour assumptions can reorder candidates; this is flagged for M6 sensitivity.
-- Break-even against A4 (same anchoring, base level, base workload): Ethereum AC-02 is cheaper than Besu below about 17 gwei and AC-01 below about 35 gwei; at the high workload the AC-02 break-even is about 1.7 gwei.
+- Break-even against A4 (same anchoring, base level, base workload): Ethereum AC-02 is cheaper than Besu below about 20 gwei and AC-01 below about 42 gwei; at the high workload the break-evens are about 2.0 gwei (AC-02) and 4.0 gwei (AC-01).
 - C-03 values differ little among public chains at base values; the discrimination is in the ranges, not in the base values.
 
 ## 5. C-05 governance and sovereignty
@@ -87,7 +87,7 @@ Reading:
 Ratings are in `config/governance_ratings.yaml` with conditions R-01 to R-10. Platform-level; the anchoring configuration does not change them.
 
 - A4, A5, A6 and A7 rate higher on institutional control (G1, G3, G4) because BRIN or its consortium holds operations and change authority. Their ranges are wide because the outcome depends on consortium composition and legal form (R-03, Q12) or A7 witnesses and signing (R-09).
-- A1, A2 and A3 rate low on G3 and G4: BRIN has no authority over the protocol, and chain and RPC access are foreign. A2 is lowest (single sequencer, upgrade council).
+- A1, A2 and A3 rate low on G1 and G3: no agreement with BRIN, and chain and RPC access are foreign. On G4 A1 and A3 follow a documented public process with notice (M3 anchor L2; A3 lower bound 0 until its governance is verified, R-04); A2 is lowest (single sequencer, upgrade council).
 - A1 has the best G2 among public chains (no single party controls inclusion).
 - Governance of Base and Polygon was not verified on canonical sources (R-04, E-073).
 
