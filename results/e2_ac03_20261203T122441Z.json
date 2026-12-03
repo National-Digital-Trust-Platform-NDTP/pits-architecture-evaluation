@@ -1,0 +1,177 @@
+{
+  "run_utc": "2026-12-03T12:24:42.367620+00:00",
+  "chain_id": 31337,
+  "rpc_host": "http://127.0.0.1:8545",
+  "baselines_gas": {
+    "AC-01 calldata anchor (per document)": [
+      23800
+    ],
+    "AC-02 register (per document)": [
+      48621,
+      48621,
+      48621,
+      48621,
+      48621
+    ],
+    "AC-02 deploy (one-off)": [
+      260551
+    ]
+  },
+  "sweep": [
+    {
+      "batch_size": 1,
+      "anchor_ok": true,
+      "anchor_gas": 23760,
+      "gas_per_document": 23760.0,
+      "tree_depth": 0,
+      "max_proof_steps": 0,
+      "max_bundle_json_bytes": 483,
+      "verified": "1/1",
+      "mean_verify_rpc_requests": 5
+    },
+    {
+      "batch_size": 2,
+      "anchor_ok": true,
+      "anchor_gas": 23760,
+      "gas_per_document": 11880.0,
+      "tree_depth": 1,
+      "max_proof_steps": 1,
+      "max_bundle_json_bytes": 580,
+      "verified": "2/2",
+      "mean_verify_rpc_requests": 5
+    },
+    {
+      "batch_size": 10,
+      "anchor_ok": true,
+      "anchor_gas": 23760,
+      "gas_per_document": 2376.0,
+      "tree_depth": 4,
+      "max_proof_steps": 4,
+      "max_bundle_json_bytes": 878,
+      "verified": "10/10",
+      "mean_verify_rpc_requests": 5
+    },
+    {
+      "batch_size": 100,
+      "anchor_ok": true,
+      "anchor_gas": 23760,
+      "gas_per_document": 237.6,
+      "tree_depth": 7,
+      "max_proof_steps": 7,
+      "max_bundle_json_bytes": 1176,
+      "verified": "21/21",
+      "mean_verify_rpc_requests": 5
+    },
+    {
+      "batch_size": 1000,
+      "anchor_ok": true,
+      "anchor_gas": 23760,
+      "gas_per_document": 23.8,
+      "tree_depth": 10,
+      "max_proof_steps": 10,
+      "max_bundle_json_bytes": 1475,
+      "verified": "21/21",
+      "mean_verify_rpc_requests": 5
+    }
+  ],
+  "gas_context": {
+    "AC-03 root anchor": {
+      "calldata_bytes": 69,
+      "intrinsic_standard": 22104,
+      "intrinsic_floor_eip7623": 23760
+    }
+  },
+  "results": [
+    {
+      "check": "BASE same-run AC-01 / AC-02 gas collected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "SWEEP anchored one batch per size and verified a sample of documents",
+      "status": "PASS",
+      "detail": "1:1/1, 2:2/2, 10:10/10, 100:21/21, 1000:21/21"
+    },
+    {
+      "check": "CT-01 anchor batch then verify every document (AC-03)",
+      "status": "PASS",
+      "detail": "batch size 10"
+    },
+    {
+      "check": "CT-02 modified document rejected",
+      "status": "PASS",
+      "detail": "one byte appended; rpc_requests=0"
+    },
+    {
+      "check": "CT-02b tampered proof rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "CT-02c attacker's own tree with the genuine tx hash rejected",
+      "status": "PASS",
+      "detail": "failed checks: ['payload_is_root_anchor_for_this_root']"
+    },
+    {
+      "check": "CT-03 document not in the batch rejected (borrowed bundle)",
+      "status": "PASS",
+      "detail": "a document without any bundle cannot be checked at all (see CT-05)"
+    },
+    {
+      "check": "CT-04 independent retrieval and verification (bundle + RPC + expected wallet)",
+      "status": "PASS",
+      "detail": "rpc_requests=5",
+      "rpc_requests": 5
+    },
+    {
+      "check": "CT-05 discovery from the document hash",
+      "status": "INFO",
+      "detail": "from the document hash alone: not possible (only a root is on chain). With the bundle: 0 discovery requests (tx hash is in the bundle). With only wallet + root: block scan 0-74 found=True blocks=73 rpc_requests=73",
+      "root_scan": {
+        "tx_hash": "0x587b92d85afd44fe52fcd224f2a9a30598a01a97cf92305ccbb247bcd9d3eb84",
+        "blocks_scanned": 73,
+        "rpc_requests": 73
+      }
+    },
+    {
+      "check": "CT-06 verification without PITS API or database",
+      "status": "INFO",
+      "detail": "The verifier used only: RPC URL, evidence bundle, document bytes, expected wallet, expected chain id. The bundle itself must be stored and delivered by someone (not part of this prototype).",
+      "evidence_type": "inspected"
+    },
+    {
+      "check": "CT-07a duplicate document inside one batch refused (off-chain control)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "CT-07b same document in a second batch (cross-batch duplicate)",
+      "status": "INFO",
+      "detail": "chain accepted the second anchor (ok=True); both bundles verify: (True, True). AC-03 has no on-chain uniqueness check.",
+      "both_verify": [
+        true,
+        true
+      ]
+    },
+    {
+      "check": "CT-08c forged anchor from a non-authorised wallet",
+      "status": "PASS",
+      "detail": "chain accepted the forged anchor (ok=True); verifier rejects it ONLY with the expected-wallet check (rejected_with_wallet=True, accepted_without_wallet=True)"
+    },
+    {
+      "check": "CT-08a/b unauthorised registrar / non-owner",
+      "status": "INFO",
+      "detail": "Not applicable: AC-03 has no contract. Publisher authorisation exists only as the expected-wallet check."
+    },
+    {
+      "check": "CT-09 pending-state handling",
+      "status": "SKIPPED",
+      "detail": "deferred to the technical evaluation"
+    },
+    {
+      "check": "CT-10 concurrent registrations",
+      "status": "SKIPPED",
+      "detail": "deferred to the technical evaluation"
+    }
+  ]
+}
