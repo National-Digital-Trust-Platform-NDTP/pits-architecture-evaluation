@@ -1,0 +1,8 @@
+candidate,tier,rank,best_config,score_mid,score_low,score_high,overlaps_leader,open_eligibility,weights_status
+A1,conditional,1,A1/AC-01,76.3,63.3,89.3,,EC-04 (Conditionally satisfied); EC-06 (Conditionally satisfied); EC-07 (Conditionally satisfied),"Equal weights (1/6 each), non-stakeholder-validated reference"
+A3,conditional,2,A3/AC-01,68.2,55.5,80.9,True,EC-02 (Conditionally satisfied); EC-04 (Conditionally satisfied); EC-06 (Conditionally satisfied); EC-07 (Conditionally satisfied),"Equal weights (1/6 each), non-stakeholder-validated reference"
+A2,conditional,3,A2/AC-01,67.9,53.8,82.0,True,EC-02 (Conditionally satisfied); EC-04 (Conditionally satisfied); EC-06 (Conditionally satisfied); EC-07 (Conditionally satisfied),"Equal weights (1/6 each), non-stakeholder-validated reference"
+A4,conditional,4,A4/AC-01,62.6,43.0,82.2,True,EC-02 (Conditionally satisfied); EC-03 (Conditionally satisfied); EC-04 (Conditionally satisfied); EC-07 (Conditionally satisfied),"Equal weights (1/6 each), non-stakeholder-validated reference"
+A6,conditional,5,A6/AC-02+AC-01,55.6,30.7,80.6,True,EC-02 (Conditionally satisfied); EC-03 (Conditionally satisfied); EC-04 (Conditionally satisfied); EC-06 (Conditionally satisfied); EC-07 (Conditionally satisfied),"Equal weights (1/6 each), non-stakeholder-validated reference"
+A5,undetermined,(6),A5/AC-02eq,49.0,26.1,71.9,True,EC-02 (Conditionally satisfied); EC-03 (Conditionally satisfied); EC-04 (Undetermined); EC-07 (Conditionally satisfied),"Equal weights (1/6 each), non-stakeholder-validated reference"
+A7,reference,(6),A7/eq,55.0,31.2,78.8,True,,"Equal weights (1/6 each), non-stakeholder-validated reference"

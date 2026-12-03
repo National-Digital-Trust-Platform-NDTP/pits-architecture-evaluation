@@ -43,3 +43,11 @@ Chapters 1-4 are frozen except for these items.
 - Chapter 4: state that C-03 covers the evidence layer only (application stack and key custody excluded), nominal and undiscounted, with low, base and high levels that bound the cost and are not probabilities.
 - Chapter 4: state that C-05 ratings are provisional, single-rater and rule-based, and that regulatory readings are separated into confirmed, interpretation and unresolved decision (`data/regulatory-register.csv`).
 - Report labour-rate sensitivity (Indonesian versus Dutch rates) beside C-03, because it reorders candidates.
+
+## Found in M6 (apply in the final revision)
+- State that the ranking set holds confirmed or conditionally eligible candidates only, reported separately; no candidate was confirmed eligible; A5 (EC-04 Undetermined) is scored but not ranked; A7 is reported beside the ranking.
+- State that the reference weights are equal (1/6) and not stakeholder-validated, that the AHP exercise was not carried out within the study period, and that `src/pits_eval/ahp_loader.py` incorporates genuine responses later.
+- Define the priority scenarios (named criterion 0.40, others 0.12; `config/weight_scenarios.yaml`); confirm against the M3 specification.
+- Define the ranking value (midpoint of the bounds), the unit of ranking (best anchoring configuration) and the overlap test for a definitive preference.
+- C-04 is evaluated against the high-scenario peak rate for all workloads, so workload sensitivity acts on C-03 only; the horizon test (1 and 5 years) applies the three-year C-03 breakpoints unchanged.
+- The legal questions in `data/regulatory-register.csv` are outside the eligibility matrix and enter M6 only as contingencies (public chains excluded, consortium not formed).

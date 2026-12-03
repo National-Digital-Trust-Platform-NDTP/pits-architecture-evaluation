@@ -1,0 +1,11 @@
+candidate_a,candidate_b,share_a_above_b,minority_share,rank_reversal
+A1,A2,0.946,0.054,True
+A1,A3,0.932,0.068,True
+A1,A4,0.966,0.034,True
+A1,A6,0.98,0.02,True
+A2,A3,0.283,0.283,True
+A2,A4,0.837,0.163,True
+A2,A6,0.878,0.122,True
+A3,A4,0.834,0.166,True
+A3,A6,0.862,0.138,True
+A4,A6,0.946,0.054,True

@@ -59,3 +59,4 @@ Grouped by the route that can resolve them. "Could change the recommendation" me
 - Q24: May BRIN buy and hold ETH or POL for gas fees? (L-07)
 - Q25: Do SPBE and Pusat Data Nasional rules apply to hosting PITS nodes? (L-08)
 - Q26: Does the source-code confidentiality rule for public operators conflict with publishing PITS code? (L-13)
+- Q21 after M6: no AHP responses within the study period; M6 uses equal weights as a labelled reference. Genuine responses go in `data/ahp_responses/` and `uv run python -m pits_eval.ahp_loader` then `uv run python -m pits_eval.analysis --ahp`.

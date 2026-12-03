@@ -1,0 +1,21 @@
+# Weight scenarios for M6 (MAVT). No weight here comes from stakeholders.
+# The reference scenario is equal weighting: a neutral reference, NOT the result of an AHP exercise and NOT
+# stakeholder-validated. Genuine AHP weights replace it through src/pits_eval/ahp_loader.py.
+reference:
+  id: equal
+  label: "Equal weights (1/6 each), non-stakeholder-validated reference"
+# Priority scenarios: the named criterion gets `priority_share`, the other five share the rest equally.
+# priority_share is a research assumption; if the M3 specification fixes another share, change this one number.
+priority_share: 0.40
+priority_scenarios:
+  security: C-01
+  verification_independence: C-02
+  cost: C-03
+  performance: C-04
+  governance: C-05
+  maintainability: C-06
+# One-at-a-time weight sweep (src/pits_eval/sensitivity.py vary_weight): weight of one criterion from min to max,
+# the others rescaled proportionally.
+oat: {min: 0.05, max: 0.60, steps: 12}
+# Horizon test in years (config/workload_scenarios.yaml: "test 1 and 5 years in the sensitivity analysis").
+horizons: [1, 3, 5]

@@ -119,7 +119,8 @@ def tco(a: dict, cfg: dict, scenario_name: str, scenario: dict, level: str, eu_l
         "config_id": cfg["id"], "scenario": scenario_name, "level": "base_eu_labour" if eu_labour else level,
         "implementation_eur": implementation, "fees_eur": one_off_fee + sum(fee_y),
         "hosting_eur": hosting_y * years, "rpc_eur": rpc_y * years, "maintenance_eur": maintenance_y * years,
-        "annual_y1_eur": annual[0], "annual_y2_eur": annual[1], "annual_y3_eur": annual[2],
+        "annual_y1_eur": annual[0], "annual_y2_eur": annual[1] if years > 1 else 0.0,
+        "annual_y3_eur": annual[2] if years > 2 else 0.0,
         "tco_eur": total,
     }
 
