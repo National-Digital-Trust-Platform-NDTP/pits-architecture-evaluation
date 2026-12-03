@@ -1,33 +1,45 @@
-# Comparative criteria (research document, Section 4.2.1).
+# Comparative criteria (research document, Section 4.2.1). Rubrics: docs/evaluation-specification.md
 # Weights are NOT set here: they come from the AHP procedure (data/ahp_responses).
 criteria:
   - id: C-01
     name: Security and integrity
-    indicators: Resistance to evidence alteration, compromise of trust mechanisms, and architecture-specific security threats.
+    indicators: [S1 resistance to evidence alteration, S2 compromise of trust mechanisms, S3 architecture-specific threats]
     requirement_basis: [PITS-NFR-01, NDTP-NFR-02]
     measurement: structured assessment
+    aggregation: mean of indicator values
+    ahp_range: {worst: "One operator or key can alter or delete evidence undetectably", best: "Altering evidence needs an attack on a public, economically secured consensus"}
   - id: C-02
     name: Verification independence
-    indicators: Independence of evidence discovery, retrieval, validation, and long-term accessibility beyond mandatory requirements.
+    indicators: [V1 discovery, V2 retrieval, V3 validation, V4 long-term accessibility]
     requirement_basis: [PITS-NFR-03, PITS-FR-09, NDTP-FR-09]
     measurement: structured assessment
+    aggregation: mean of indicator values
+    ahp_range: {worst: "Only the operator can find, retrieve or validate evidence", best: "Anyone can find, retrieve and validate it from public data with no trust in PITS"}
   - id: C-03
     name: Cost and sustainability
-    indicators: Three-year total cost of ownership, comprising initial implementation and annual operational expenditure.
-    requirement_basis: [deployment consideration]
+    indicators: [three-year total cost of ownership (initial implementation + annual operation)]
+    requirement_basis: [deployment consideration, PITS-NFR-06]
     measurement: quantitative (TCO)
+    aggregation: single indicator
+    ahp_range: {worst: "EUR 150,000 over three years (base workload)", best: "EUR 5,000 over three years"}
   - id: C-04
     name: Performance and reliability
-    indicators: Evidence finalisation latency, workload handling, availability, and failure recovery.
+    indicators: [finalisation latency, availability, workload headroom, failure recovery]
     requirement_basis: [NDTP-NFR-07, NDTP-NFR-09]
     measurement: quantitative
+    aggregation: mean of indicator values
+    ahp_range: {worst: "Final after 1 hour, 99.0% availability, no spare capacity, unplanned recovery", best: "Final within 1 minute, 99.9% availability, 10x capacity, documented no-loss recovery"}
   - id: C-05
     name: Governance and sovereignty
-    indicators: Institutional accountability, distribution of operational authority, infrastructure control, and authority over protocol changes.
+    indicators: [G1 institutional accountability, G2 distribution of operational authority, G3 infrastructure control, G4 authority over protocol changes]
     requirement_basis: [NDTP-ORG-02, NDTP-ORG-06, NDTP-ORG-07]
     measurement: structured assessment
+    aggregation: mean of indicator values
+    ahp_range: {worst: "A single external party controls operation and rule changes", best: "BRIN-governed, no single party can halt or censor, no external dependence"}
   - id: C-06
     name: Integration and maintainability
-    indicators: Architectural compatibility, component complexity, modularity, and technical maintainability.
+    indicators: [M1 architectural compatibility, M2 component complexity, M3 modularity, M4 technical maintainability]
     requirement_basis: [PITS-NFR-08, PITS-NFR-11, NDTP-NFR-14, NDTP-NFR-15]
     measurement: structured assessment
+    aggregation: mean of indicator values
+    ahp_range: {worst: "Changes needed across PITS components and many new components", best: "Existing connector reused, at most one new component, mature tooling"}

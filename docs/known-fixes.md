@@ -38,3 +38,8 @@ Chapters 1-4 are frozen except for these items.
 - Define plausible, material and robust as in `config/workload_scenarios.yaml`; state that SMAA is not used.
 - Give the value-function breakpoints with their justification, and state that they and the scenarios are research assumptions fixed before the AHP session.
 - PITS-NFR-03 asks for cross-checkable consistency, not independence; justify the mandatory EC-04 treatment on another basis (the working decision).
+
+## Found in M5 (apply in the final revision)
+- Chapter 4: state that C-03 covers the evidence layer only (application stack and key custody excluded), nominal and undiscounted, with low, base and high levels that bound the cost and are not probabilities.
+- Chapter 4: state that C-05 ratings are provisional, single-rater and rule-based, and that regulatory readings are separated into confirmed, interpretation and unresolved decision (`data/regulatory-register.csv`).
+- Report labour-rate sensitivity (Indonesian versus Dutch rates) beside C-03, because it reorders candidates.

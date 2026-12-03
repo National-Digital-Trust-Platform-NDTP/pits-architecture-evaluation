@@ -1,0 +1,104 @@
+# Economic assumptions for C-03 (M5). Status: research assumption, provisional, single analyst.
+# Scope: the evidence layer only (blockchain anchoring, verification support, nodes, RPC, effort).
+# The PITS application stack (Next.js, FastAPI, PostgreSQL, Keycloak) and key custody are identical for
+# every candidate and are NOT included; adding them shifts every TCO by the same amount.
+# Value classes: measured (executed here), sourced (dated external source), estimated (derived or
+# analyst judgement from measured or sourced inputs), assumed (no source). Evidence IDs refer to data/evidence.csv.
+# Level rule: "low", "base" and "high" set every parameter to its low, base or high value together,
+# so low and high bound the TCO; they are not probabilities. Prices are nominal and not discounted.
+retrieved_on: 2026-12-03
+horizon_years: 3
+levels: [low, base, high]
+working_days_per_year: 220          # assumed
+hours_per_day: 8                    # assumed
+fx:                                  # sourced, E-084
+  eur_usd: 1.1179                    # ECB reference rate, 2026-11-03 (latest day seen)
+  eur_idr: 20444.89                  # ECB reference rate, 2026-07-01 (latest day seen)
+gas_units:                           # measured, E-025, E-026, E-033, E-024
+  ac01_anchor: 23800
+  ac02_register: 48620
+  ac02_deploy_plus_registrar: 308362   # 260551 + 47811
+  ac03_root: 23760
+fees:
+  ethereum:
+    # sourced, E-085 (CoinLedger monthly means) and E-086 (Etherscan snapshot 2026-12-02)
+    gas_price_gwei:
+      low: 0.703                          # Etherscan gas tracker, 2026-12-02 19:07 UTC (average)
+      base_months_2025_jan_to_nov: [16.7836, 2.7113, 2.0781, 1.9024, 4.4156, 3.3186, 4.0587, 2.1103, 2.0400, 1.4005, 1.3800]
+      high_months_2024: [32.0130, 49.6455, 56.6837, 25.5814, 12.7704, 12.9139, 8.8017, 5.0618, 13.3843, 18.0537, 13.4477, 10.4770]
+    eth_eur:                              # E-087; low and base: 1,666.03 USD / ECB 1.1179; high: ETH on about 2025-10-14
+      low: 1490.3
+      base: 1490.3
+      high: 3565.0
+  base:
+    # sourced, E-088 (growthepie median fees; Base docs minimum base fee 0.005 gwei)
+    usd_per_21000_gas_tx: {low: 0.0003, base: 0.0011, high: 0.0034}
+  polygon:
+    # sourced, E-089 (Blocknative estimator, Polygon blog, Polygon docs) and E-090 (POL price)
+    gas_price_gwei: {low: 30, base: 42, high: 1451}
+    pol_usd: {low: 0.075, base: 0.075, high: 0.52}
+  private_chain_gas_price_gwei: 0         # assumed: consortium sets gas price 0 (U-14)
+hosting:
+  # sourced E-091 (AWS ap-southeast-3 on-demand list prices, secondary aggregators); xlarge is estimated as 2x large
+  vm_usd_per_hour: {low: 0.106, base: 0.1235, high: 0.247}
+  small_vm_usd_per_hour: 0.0264           # t3.small; batcher and bundle store
+  hours_per_year: 8760
+  overhead_factor: {low: 1.0, base: 1.25, high: 1.5}   # assumed: storage, bandwidth, backup
+rpc:
+  # sourced E-092 (Infura plans: Core 0, Developer 50, Team 225 USD per month); plan choice is assumed
+  usd_per_year:
+    low:  {low: 0,   base: 0,   high: 600}
+    base: {low: 0,   base: 600, high: 600}
+    high: {low: 600, base: 600, high: 2700}
+  a6_usd_per_year: {low: 0, base: 0, high: 600}   # assumed: checkpoint writes only
+labour:
+  # sourced E-093 (Indeed Indonesia: average, senior; upper end of the range reported for Indonesian software engineers)
+  idr_per_month: {low: 11118637, base: 21498548, high: 29962000}
+  # sourced E-094 (Eurostat 2025, Dutch hourly labour cost). NOT part of the low/base/high envelope: reported as the
+  # separate sensitivity level "base_eu_labour" (base-level parameters with work contracted at Dutch rates).
+  eur_per_hour_eu: 47.9
+anchoring:
+  ac03_window_days: {low: 7, base: 1, high: 1}               # assumed (U-24, Q2)
+  a6_checkpoints_per_year: {low: 52, base: 365, high: 365}   # assumed (Q10)
+# Effort in person-days. estimated: analyst judgement scaled to the component counts behind the M4 C-06 ratings
+# (E-095). To be replaced by BRIN estimates. Order is [low, base, high].
+effort:
+  platform:
+    A1: {implementation: [3, 5, 10],     maintenance: [3, 5, 10]}
+    A2: {implementation: [5, 8, 15],     maintenance: [4, 7, 12]}
+    A3: {implementation: [5, 8, 15],     maintenance: [4, 7, 12]}
+    A4: {implementation: [40, 70, 100],  maintenance: [30, 50, 70]}
+    A5: {implementation: [60, 100, 150], maintenance: [50, 80, 110]}
+    A6: {implementation: [50, 85, 130],  maintenance: [40, 65, 90]}
+    A7: {implementation: [30, 50, 80],   maintenance: [20, 35, 50]}
+  anchoring:
+    AC-01: {implementation: [0, 0, 0],    maintenance: [0, 0, 0]}
+    AC-02: {implementation: [15, 25, 40], maintenance: [3, 5, 10]}
+    AC-03: {implementation: [25, 40, 60], maintenance: [8, 12, 20]}
+    none:  {implementation: [0, 0, 0],    maintenance: [0, 0, 0]}
+nodes:
+  # BRIN-operated virtual machines, [low, base, high]. A4 and A6: validators run by BRIN plus one read node (U-23).
+  # A5: orderers, peers, certificate authority and one gateway service. Partner-operated nodes are not counted (U-06).
+  A4: [2, 3, 5]
+  A5: [4, 6, 9]
+  A6: [2, 3, 5]
+  A7: [1, 2, 3]
+batcher_small_vm: [0, 1, 1]   # extra small VM for AC-03 batcher and bundle store, all candidates
+configs:
+  - {id: A1/AC-01,        platform: A1, anchoring: AC-01, pattern: ac01}
+  - {id: A1/AC-02,        platform: A1, anchoring: AC-02, pattern: ac02}
+  - {id: A1/AC-03,        platform: A1, anchoring: AC-03, pattern: ac03}
+  - {id: A2/AC-01,        platform: A2, anchoring: AC-01, pattern: ac01}
+  - {id: A2/AC-02,        platform: A2, anchoring: AC-02, pattern: ac02}
+  - {id: A2/AC-03,        platform: A2, anchoring: AC-03, pattern: ac03}
+  - {id: A3/AC-01,        platform: A3, anchoring: AC-01, pattern: ac01}
+  - {id: A3/AC-02,        platform: A3, anchoring: AC-02, pattern: ac02}
+  - {id: A3/AC-03,        platform: A3, anchoring: AC-03, pattern: ac03}
+  - {id: A4/AC-01,        platform: A4, anchoring: AC-01, pattern: ac01}
+  - {id: A4/AC-02,        platform: A4, anchoring: AC-02, pattern: ac02}
+  - {id: A4/AC-03,        platform: A4, anchoring: AC-03, pattern: ac03}
+  - {id: A5/AC-02eq,      platform: A5, anchoring: AC-02, pattern: ac02}
+  - {id: A5/AC-03eq,      platform: A5, anchoring: AC-03, pattern: ac03}
+  - {id: A6/AC-02+AC-01,  platform: A6, anchoring: AC-02, pattern: a6_ac01}
+  - {id: A6/AC-02+AC-03,  platform: A6, anchoring: AC-03, pattern: a6_ac03}
+  - {id: A7/eq,           platform: A7, anchoring: none,  pattern: none}

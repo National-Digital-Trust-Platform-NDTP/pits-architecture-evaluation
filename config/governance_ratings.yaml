@@ -1,0 +1,56 @@
+# Governance and sovereignty ratings (M5), criterion C-05, indicators G1 to G4 (config/criteria.yaml):
+#   G1 institutional accountability, G2 distribution of operational authority,
+#   G3 infrastructure control, G4 authority over protocol changes.
+# Status: provisional, single rater, rule-based. Each rating is [low, high, conditions, evidence, rationale].
+# low = unresolved conditions fail, high = they hold. Levels L0-L4 = 0,25,50,75,100 (higher = more accountable,
+# more distributed, more BRIN control). Ratings are platform-level: the anchoring configuration does not change them.
+# Reading of G4: authority held by BRIN or by an accountable party BRIN belongs to, over changes that affect evidence validity.
+# C-05 = mean of the four indicator values. No weights, no ranking.
+levels: {L0: 0, L1: 25, L2: 50, L3: 75, L4: 100}
+conditions:
+  R-01: "Whether a SHA-256 hash of a document that contains personal data is personal data under UU PDP, and whether publishing it on a public chain is processing or a cross-border transfer (L-10, L-11)"
+  R-02: "Whether the public-ESO localisation rule in GR 71/2019 extends to a hash or transaction recorded on a foreign public ledger (L-03)"
+  R-03: "Consortium composition and legal form: at least four independent operating organisations, hosting, contract (Q12)"
+  R-04: "Current governance of Base and Polygon not verified on canonical sources (Q6, Q7, E-073)"
+  R-05: "Treatment of buying and holding ETH or POL for gas by a state institution (funded wallet) under OJK, Bappebti, Bank Indonesia and state-finance rules not assessed (L-07)"
+  R-06: "Foreign dependency: RPC provider, sequencer and hosting terms and recourse unknown (U-12)"
+  R-07: "PDP Authority not yet established; GR 33/2026 operational guidance pending (L-02)"
+  R-08: "Key governance: owner, registrar and publisher keys, rotation, revocation (Q3)"
+  R-09: "A7 witness set, signing-key custody and use of an Indonesian PSrE certificate undecided (Q11, L-05)"
+  R-10: "Whether SPBE national infrastructure rules (Pusat Data Nasional) apply to hosting PITS nodes (L-08)"
+platform:
+  A1:
+    G1: [1, 2, "R-08",        "E-067",        "No legal entity answers for the protocol; BRIN is accountable only for its own anchoring and key."]
+    G2: [3, 4, "",            "E-067;E-068",  "No single party controls inclusion; block capacity is set by validator signalling."]
+    G3: [1, 3, "R-02;R-06",   "E-067;E-086",  "BRIN holds its signing key and verifier; chain and RPC access are external and foreign."]
+    G4: [1, 1, "",            "E-067",        "Open EIP process; BRIN has no authority over protocol changes."]
+  A2:
+    G1: [1, 2, "R-04;R-06",   "E-070;E-071",  "An identifiable operator exists but there is no contract with BRIN; recourse terms unknown."]
+    G2: [0, 2, "R-04",        "E-070;E-071",  "A single sequencer produces blocks; a Security Council can override the proof system."]
+    G3: [0, 2, "R-02;R-06",   "E-070;E-088",  "Sequencer, proof system and public RPC are operated externally."]
+    G4: [0, 1, "R-04",        "E-071;E-072",  "Council and operator decide upgrades; Base shipped three upgrades in 2026."]
+  A3:
+    G1: [1, 2, "R-04;R-06",   "E-074;E-089",  "Project and validators are identifiable but there is no contract with BRIN."]
+    G2: [1, 2, "R-04",        "E-074;E-109",  "About 105 validators (secondary source); two finalisation halts show shared dependencies."]
+    G3: [1, 2, "R-02;R-06",   "E-075;E-089",  "Public RPC is not a production path; BRIN would depend on a provider."]
+    G4: [0, 1, "R-04",        "E-074;E-075",  "Changes follow the project's PIP process; BRIN has no authority."]
+  A4:
+    G1: [2, 4, "R-03",        "E-076",        "Accountability rests on the consortium agreement and its legal entity."]
+    G2: [1, 4, "R-03",        "E-076",        "Needs at least four independent validator operators; a BRIN-run majority is one operator in practice."]
+    G3: [3, 4, "R-03;R-10",   "E-076;E-096",  "Nodes and read endpoints can be hosted in Indonesia under consortium control."]
+    G4: [2, 4, "R-03",        "E-076",        "Validators change by validator vote; BRIN votes but is not the sole authority."]
+  A5:
+    G1: [2, 4, "R-03",        "E-078",        "Accountability rests on the channel and ordering-service agreement."]
+    G2: [1, 3, "R-03",        "E-079;E-097",  "Default ordering needs one orderer signature; a BFT policy needs a quorum of consenters."]
+    G3: [3, 4, "R-03;R-10",   "E-078;E-097",  "Peers and orderers can be hosted in Indonesia; reading needs a channel identity."]
+    G4: [2, 4, "R-03",        "E-079",        "Channel configuration changes need the policy-defined signatures of member organisations."]
+  A6:
+    G1: [2, 4, "R-03",        "E-062;E-076",  "As A4 for the consortium part; the Ethereum checkpoint adds no accountable party."]
+    G2: [1, 4, "R-03",        "E-062;E-076",  "As A4; the checkpoint bounds history rewriting by consortium members."]
+    G3: [2, 4, "R-02;R-03",   "E-062;E-076",  "Consortium part in Indonesia; checkpoints and their RPC are external."]
+    G4: [2, 3, "R-03",        "E-062;E-076",  "Consortium rules by vote; the checkpoint chain follows the public EIP process."]
+  A7:
+    G1: [3, 4, "R-09",        "E-064;E-065",  "BRIN operates the log and signing keys; accountability is institutional."]
+    G2: [1, 3, "R-09",        "E-064;E-065",  "Depends on the number and independence of witnesses and mirrors."]
+    G3: [3, 4, "R-09;R-10",   "E-064",        "Log, keys and hosting can stay in Indonesia."]
+    G4: [3, 4, "R-09",        "E-064;E-065",  "BRIN defines the log policy; the witness protocol is a published standard."]

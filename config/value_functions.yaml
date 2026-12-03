@@ -1,21 +1,29 @@
-# Value functions (research document, Section 4.2.2). Breakpoints are null until fixed
-# in the evaluation specification BEFORE candidate scoring and BEFORE the AHP session.
-# Lower-is-better indicators: value 100 at/below `best`, 0 at/above `worst`, linear between.
-# Performance indicators saturate: no extra value once `best` is reached.
+# Value functions (research document, Section 4.2.2). Fixed before candidate scoring and the AHP session.
+# Status: research assumptions (RA); cost, latency and availability breakpoints need BRIN confirmation.
+# Justification: docs/evaluation-specification.md section 3. No value here is stakeholder-validated.
+# Lower-is-better: value 100 at/below `best`, 0 at/above `worst`, linear between (saturating).
+status: research_assumption
 quantitative:
   C-03:
     indicator: three_year_tco
     unit: EUR
+    scenario: base            # low and high go to the sensitivity analysis
     direction: lower_is_better
-    best: null
-    worst: null
+    best: 5000
+    worst: 150000
+    needs_brin_confirmation: true
   C-04:
     indicators:
-      finalisation_latency: {unit: seconds, direction: lower_is_better, best: null, worst: null}
-      availability:         {unit: percent, direction: higher_is_better, worst: null, best: null}
-    internal_aggregation: null   # to be defined in the evaluation specification
+      finalisation_latency: {unit: seconds, direction: lower_is_better, best: 60, worst: 3600, needs_brin_confirmation: true}
+      availability:         {unit: percent, direction: higher_is_better, worst: 99.0, best: 99.9, needs_brin_confirmation: true}
+      workload_headroom:    {unit: capacity / peak required rate (high scenario, year 3), direction: higher_is_better, worst: 1, best: 10}
+      failure_recovery:     {method: anchored value levels, levels: {L0: 0, L1: 25, L2: 50, L3: 75, L4: 100}}
+    internal_aggregation: mean of the four indicator values
 qualitative:
-  C-01: {method: anchored value levels, levels: null}
-  C-02: {method: anchored value levels, levels: null}
-  C-05: {method: anchored value levels, levels: null}
-  C-06: {method: anchored value levels, levels: null}
+  levels: {L0: 0, L1: 25, L2: 50, L3: 75, L4: 100}   # L1 and L3 require a written condition
+  C-01: {method: anchored value levels, indicators: [S1, S2, S3], aggregation: mean}
+  C-02: {method: anchored value levels, indicators: [V1, V2, V3, V4], aggregation: mean}
+  C-05: {method: anchored value levels, indicators: [G1, G2, G3, G4], aggregation: mean}
+  C-06: {method: anchored value levels, indicators: [M1, M2, M3, M4], aggregation: mean}
+ranges:
+  rule: "lower value = unresolved conditions fail, upper value = they hold; ranking uses the midpoint, range shown"

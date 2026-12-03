@@ -48,3 +48,14 @@ Grouped by the route that can resolve them. "Could change the recommendation" me
 - Q20: Acceptable registration finality delay and availability target (60 s to 1 hour; 99.0% to 99.9% assumed).
 - Q21: AHP respondents and perspectives; none chosen yet.
 - Q14 update: the requirement IDs exist in `docs/pits-requirements.md`; the version and the check against the PITS System Architecture document remain open.
+
+## Status after M5
+- Q5: cost modelled in `docs/economic-governance-evaluation.md` from dated fees (E-085 to E-092), measured gas and estimated effort; BRIN volumes (Q18), effort and node estimates still to be confirmed.
+- Q10: A6 checkpoints modelled at 52 and 365 per year on Ethereum; the choice of what is anchored remains a decision.
+- Q11: A7 witnesses, signing keys and PSrE use remain open (L-05).
+- Q13: desk research done (E-099 to E-108); the answers below are institutional decisions for BRIN legal counsel.
+- Q22: Does the GR 71/2019 localisation rule cover a hash or transaction on a foreign public ledger? (L-03)
+- Q23: Is a SHA-256 hash of a document containing personal data personal data, and is publishing it on a public chain a cross-border transfer? (L-10, L-11)
+- Q24: May BRIN buy and hold ETH or POL for gas fees? (L-07)
+- Q25: Do SPBE and Pusat Data Nasional rules apply to hosting PITS nodes? (L-08)
+- Q26: Does the source-code confidentiality rule for public operators conflict with publishing PITS code? (L-13)
