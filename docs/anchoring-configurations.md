@@ -194,7 +194,7 @@ All code lives in the research repo; the PITS backend is not modified. Local Anv
 | Item | Path | Purpose |
 |---|---|---|
 | Merkle library and tests | `src/pits_eval/anchoring/merkle.py`, `tests/test_merkle.py` | Tree, proof, verify; fixed vectors; odd-leaf and tamper tests; no chain needed |
-| AC-02 contract | `contracts/PitsRegistry.sol` (build and deploy with Foundry `forge`; Anvil is already used by the PITS stack) | The only new chain-side artefact |
+| AC-02 contract | `contracts/src/PitsRegistry.sol` (build and deploy with Foundry `forge`; Anvil is already used by the PITS stack) | The only new chain-side artefact |
 | EVM sender | `src/pits_eval/anchoring/evm.py` (adds `web3` and `eth-account` as dependencies) | `send_calldata`, `call_register`, returns tx hash, gas used, block, latency |
 | Config adapters | `src/pits_eval/anchoring/ac01.py`, `ac02.py`, `ac03.py` | Implement the four common operations; AC-01 reuses the existing calldata format |
 | Verifier extensions | extend `src/pits_eval/chain_reader.py` with `verify_ac02` and `verify_ac03` | Independent verification per configuration |
