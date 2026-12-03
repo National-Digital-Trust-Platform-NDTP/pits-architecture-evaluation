@@ -1,15 +1,46 @@
-# Candidate architectures (research document, Section 3.2).
-# Anchoring configurations (AC-xx) are still to be defined in the research document.
+# Candidate architectures (research document, Section 3.2). Detail: docs/candidate-specifications.md
+# Eligibility results: data/eligibility-candidates.csv
 candidates:
-  - {id: A1, name: Ethereum Mainnet, type: Public Layer 1}
-  - {id: A2, name: Base Mainnet, type: Public Ethereum Layer 2 rollup}
-  - {id: A3, name: Polygon PoS, type: Public proof-of-stake network}
-  - {id: A4, name: Hyperledger Besu, type: Permissioned EVM consortium, note: "Mechanism for independent verification must be specified; EC-04 decides whether it works."}
-  - {id: A5, name: Hyperledger Fabric, type: Permissioned consortium, note: "Mechanism for external verifiability must be specified; EC-04 decides whether it works."}
-  - {id: A6, name: Hybrid Besu-Ethereum, type: Permissioned consortium with periodic Ethereum Mainnet anchoring}
-  - {id: A7, name: Non-blockchain baseline, type: Digitally signed registry with independently witnessed transparency log, note: "Scored for reference; excluded from the blockchain ranking."}
+  - id: A1
+    name: Ethereum Mainnet
+    type: Public Layer 1
+    applicable_acs: [AC-01, AC-02, AC-03]
+    verification_mechanism: "Public RPC reads: AC-01 tx hash + expected wallet; AC-02 contract address + document hash; AC-03 evidence bundle + expected wallet."
+  - id: A2
+    name: Base Mainnet
+    type: Public Ethereum Layer 2 rollup
+    applicable_acs: [AC-01, AC-02, AC-03]
+    verification_mechanism: "As A1 by EVM compatibility; the verifier must choose a confirmation level (L2 block or settled on Ethereum); production reads need a provider or own node."
+  - id: A3
+    name: Polygon PoS
+    type: Public proof-of-stake network
+    applicable_acs: [AC-01, AC-02, AC-03]
+    verification_mechanism: "As A1 by EVM compatibility; security rests on the Polygon validator set; public RPC terms to be documented."
+  - id: A4
+    name: Hyperledger Besu
+    type: Permissioned EVM consortium
+    applicable_acs: [AC-01, AC-02, AC-03]
+    verification_mechanism: "Consortium publishes read-only RPC endpoints, genesis and validator set; AC-02 or AC-03 reads as A1; optional check of validator seals in block headers."
+    note: "EC-04 outcome depends on consortium-published read access; assessed in the eligibility matrix, not presupposed."
+  - id: A5
+    name: Hyperledger Fabric
+    type: Permissioned consortium
+    applicable_acs: [functional equivalents of AC-02 and AC-03 (chaincode); AC-01 not applicable]
+    verification_mechanism: "Evidence package (transaction or block, header, orderer signatures) from a consortium read service, validated offline against published channel configuration. Not documented as a supported non-member path."
+    note: "EC-04 is Undetermined until the external verification path is established."
+  - id: A6
+    name: Hybrid Besu-Ethereum
+    type: Permissioned consortium with periodic Ethereum Mainnet anchoring
+    applicable_acs: [AC-02 on Besu, AC-01 or AC-03 style checkpoint on Ethereum]
+    verification_mechanism: "Two levels: document evidence from Besu or an AC-03 bundle, and the checkpoint on Ethereum validated as A1. What is anchored and how often is an open design choice."
+  - id: A7
+    name: Non-blockchain baseline
+    type: Digitally signed registry with independently witnessed transparency log
+    applicable_acs: [functional equivalent of AC-03 (signed checkpoint instead of chain anchor)]
+    verification_mechanism: "Published public key, signature check, inclusion proof against a witness-cosigned checkpoint, consistency over time."
+    note: "Comparative reference; outside the blockchain eligibility screening and ranking."
 
 anchoring_configurations:
-  - {id: AC-01, name: Individual calldata anchoring (current PITS), status: existing baseline, note: "Zero-value self-transfer with VALUE:<sha256> in calldata."}
-  - {id: AC-02, name: Registry contract with indexed events, status: to be defined}
-  - {id: AC-03, name: Batched Merkle-root anchoring, status: to be defined}
+  - {id: AC-01, name: Individual calldata anchoring (current PITS), status: existing baseline, note: "Zero-value self-transfer with VALUE:<sha256> in calldata. Executed on Anvil and Sepolia (E-010, E-018 to E-023)."}
+  - {id: AC-02, name: Registry contract with indexed events, status: defined and executed on Anvil, note: "PitsRegistry.sol; E-024 to E-032."}
+  - {id: AC-03, name: Batched Merkle-root anchoring, status: defined and executed on Anvil, note: "ROOT:<merkle root> calldata anchor plus evidence bundles; E-033 to E-042."}

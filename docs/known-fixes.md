@@ -23,3 +23,10 @@ Chapters 1-4 are frozen except for these items.
 - Say value-function ranges are fixed before the AHP session.
 - Say whether annual volume is constant or grows over the three years.
 - Add a one-line justification of the three-year horizon (stated assumption, tested at 1 and 5 years).
+
+## Found in M2 (apply in the final revision)
+- EC-04 wording: `config/eligibility.yaml` and Section 3.4 say "independent discovery and verification". The working decision is "independent retrieval and cryptographic validation using an anchor reference"; discovery from the document alone is assessed under C-02. Update both together.
+- State in 3.4 that eligibility is assessed per candidate for its best applicable anchoring configuration, naming the configuration in each justification.
+- Add functional equivalents of AC-02 and AC-03 for A5 (chaincode) and A7 (signed checkpoint) in Chapter 3.
+- Define the evidence grades (A to D) and say that grade C includes authoritative external documentation.
+- Add to the final document that Base, Polygon PoS, Besu and the hybrid rest on EVM-compatibility transfer from Anvil and Sepolia evidence.
