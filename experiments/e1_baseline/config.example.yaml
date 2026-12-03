@@ -1,0 +1,38 @@
+# Copy to config.yaml (git-ignored) and edit. No secrets are needed for the "sepolia" target.
+targets:
+  # Existing Sepolia rehearsal artefacts (values taken from backend branch feat/sepolia-public-chain,
+  # _docs/qa/sepolia-rehearsal/phase2-report.md). Runs T1 (if the API URL is reachable), T2, T3, T4, T5.
+  sepolia:
+    # Public verify endpoint of the deployed rehearsal backend. The exact public route is NOT confirmed by the
+    # repository (nginx config is not in it): the report only names https://pits-ui.pangkalandata.id/sepolia-api/.
+    # The backend itself serves /api/v1/verify/{sha256}. Set null to skip T1.
+    pits_api_base: "https://pits-ui.pangkalandata.id/sepolia-api/api/v1"
+    rpc_url: "https://ethereum-sepolia-rpc.publicnode.com"   # any Sepolia JSON-RPC endpoint
+    chain_id: 11155111
+    document: "experiments/e1_baseline/fixtures/pits-sepolia-canonical.pdf"
+    expected_document_sha256: "613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9"
+    tx_hash: "0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19"
+    expected_wallet: "0x3EB7D8332a8405a81Dbae7Bc2dA2FAfAe3603EB5"
+    min_confirmations: 1
+    discovery:                      # T4 strategy B: scan a block range for wallet + hash
+      first_block: 11839700         # ASSUMPTION: approximate registration time known (report: block 11839743)
+      last_block: 11839780
+      request_delay_seconds: 0.2
+  # Local Docker stack (docker compose per the backend README). Registers a FRESH document, then runs T1-T5.
+  # Uses only the public Anvil dev key and the documented local Keycloak test account. Never use on a real chain.
+  local:
+    pits_api_base: "http://localhost:41012/api/v1"
+    rpc_url: "http://localhost:8545"
+    chain_id: 31337
+    expected_wallet: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"   # public Anvil account #0
+    min_confirmations: 1
+    register:
+      token_url: "http://localhost:8080/realms/nextjs-kc/protocol/openid-connect/token"
+      client_id: "nextjs-web"
+      client_secret: "pits-local-client-secret"
+      username: "test-publisher"
+      password: "test"
+    discovery:
+      first_block: 0
+      last_block: null              # null = latest block at run time
+      request_delay_seconds: 0.0

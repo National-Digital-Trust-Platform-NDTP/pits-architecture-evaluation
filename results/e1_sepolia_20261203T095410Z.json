@@ -1,0 +1,308 @@
+{
+  "target": "sepolia",
+  "run_utc": "2026-12-03T09:53:45.542752+00:00",
+  "document": "pits-sepolia-canonical.pdf",
+  "document_sha256": "613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9",
+  "tx_hash": "0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19",
+  "rpc_host": "ethereum-sepolia-rpc.publicnode.com",
+  "results": [
+    {
+      "check": "T0 fixture hash equals expected hash",
+      "status": "PASS",
+      "detail": "computed=613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9"
+    },
+    {
+      "check": "T1.1 verify by upload (original file)",
+      "status": "PASS",
+      "detail": "valid=True verification_status=confirmed",
+      "latency_s": 1.437,
+      "response": {
+        "valid": true,
+        "record_id": "1b752465-a85e-4ae1-ba2e-812d0a83b16f",
+        "content_hash": "613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9",
+        "transaction_hash": "eb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19",
+        "issuer_id": "e5100f48-caeb-4cb9-a094-d3b534c7adaa",
+        "filename": "pits-sepolia-canonical.pdf",
+        "content_type": "application/pdf",
+        "created_at": "2026-10-04 03:25:19.886495+00:00",
+        "anchor_status": "confirmed",
+        "anchor": {
+          "chain_id": 11155111,
+          "network_name": "Ethereum Sepolia",
+          "anchor_type": "calldata-v1",
+          "anchor_status": "confirmed",
+          "transaction_hash": "0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19",
+          "explorer_url": "https://sepolia.etherscan.io",
+          "explorer_tx_url": "https://sepolia.etherscan.io/tx/0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19",
+          "block_number": 11839743,
+          "submitted_at": "2026-10-04 03:25:21.981641+00:00",
+          "confirmed_at": "2026-10-04 03:25:24.712918+00:00"
+        },
+        "verification_status": "confirmed",
+        "blockchain_timestamp": "2026-10-04 03:25:24+00:00"
+      }
+    },
+    {
+      "check": "T1.2 verify by SHA-256",
+      "status": "PASS",
+      "detail": "valid=True verification_status=confirmed",
+      "latency_s": 1.423,
+      "response": {
+        "valid": true,
+        "record_id": "1b752465-a85e-4ae1-ba2e-812d0a83b16f",
+        "content_hash": "613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9",
+        "transaction_hash": "eb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19",
+        "issuer_id": "e5100f48-caeb-4cb9-a094-d3b534c7adaa",
+        "filename": "pits-sepolia-canonical.pdf",
+        "content_type": "application/pdf",
+        "created_at": "2026-10-04 03:25:19.886495+00:00",
+        "anchor_status": "confirmed",
+        "anchor": {
+          "chain_id": 11155111,
+          "network_name": "Ethereum Sepolia",
+          "anchor_type": "calldata-v1",
+          "anchor_status": "confirmed",
+          "transaction_hash": "0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19",
+          "explorer_url": "https://sepolia.etherscan.io",
+          "explorer_tx_url": "https://sepolia.etherscan.io/tx/0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19",
+          "block_number": 11839743,
+          "submitted_at": "2026-10-04 03:25:21.981641+00:00",
+          "confirmed_at": "2026-10-04 03:25:24.712918+00:00"
+        },
+        "verification_status": "confirmed",
+        "blockchain_timestamp": "2026-10-04 03:25:24+00:00"
+      }
+    },
+    {
+      "check": "T1.3 tampered file (one byte appended)",
+      "status": "PASS",
+      "detail": "valid=False verification_status=None",
+      "latency_s": 0.641,
+      "response": {
+        "valid": false,
+        "content_hash": "90b37f9612de686d122a5399a5d63e280f53e124fb94b637bd3449bc705cdf27"
+      }
+    },
+    {
+      "check": "T1.4 unknown hash",
+      "status": "PASS",
+      "detail": "valid=False verification_status=None",
+      "latency_s": 0.565,
+      "response": {
+        "valid": false,
+        "content_hash": "962378047c5eb1ef8ccaf89d4efee6e01e40dacd37ba7975d7db24fb5e3d5089"
+      }
+    },
+    {
+      "check": "T1.5 PITS-reported tx hash equals configured tx hash",
+      "status": "PASS",
+      "detail": "pits=0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19 configured=0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19"
+    },
+    {
+      "check": "T2.1 transaction retrievable from RPC",
+      "status": "PASS",
+      "detail": "5 RPC calls without PITS",
+      "evidence": {
+        "tx_hash": "0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19",
+        "chain_id": 11155111,
+        "block_number": 11839743,
+        "block_hash": "0x2139dd2c19285fa4ea1878fbdf1483c1fb3f7e58fd26773da38c57ed2f2eed9f",
+        "timestamp_utc": "2026-10-04T03:25:24+00:00",
+        "sender": "0x3eb7d8332a8405a81dbae7bc2da2fafae3603eb5",
+        "recipient": "0x3eb7d8332a8405a81dbae7bc2da2fafae3603eb5",
+        "value_wei": 0,
+        "payload_value": "613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9",
+        "receipt_status": 1,
+        "confirmations": 422632,
+        "rpc_requests": 5
+      }
+    },
+    {
+      "check": "T3.1 independent validation (document hash vs on-chain payload)",
+      "status": "PASS",
+      "detail": "",
+      "checks": [
+        {
+          "check": "chain_id_matches",
+          "status": "PASS",
+          "detail": "rpc=11155111 expected=11155111"
+        },
+        {
+          "check": "transaction_mined",
+          "status": "PASS",
+          "detail": "block=11839743"
+        },
+        {
+          "check": "receipt_success",
+          "status": "PASS",
+          "detail": "status=1"
+        },
+        {
+          "check": "confirmations",
+          "status": "PASS",
+          "detail": "422632 >= 1"
+        },
+        {
+          "check": "calldata_has_value_prefix",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "payload_is_sha256",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "payload_equals_document_hash",
+          "status": "PASS",
+          "detail": "onchain=613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9 document=613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9"
+        },
+        {
+          "check": "self_transfer",
+          "status": "PASS",
+          "detail": "from=0x3eb7d8332a8405a81dbae7bc2da2fafae3603eb5 to=0x3eb7d8332a8405a81dbae7bc2da2fafae3603eb5"
+        },
+        {
+          "check": "zero_value",
+          "status": "PASS",
+          "detail": "value_wei=0"
+        },
+        {
+          "check": "sender_is_expected_wallet",
+          "status": "PASS",
+          "detail": "sender=0x3eb7d8332a8405a81dbae7bc2da2fafae3603eb5 expected=0x3EB7D8332a8405a81Dbae7Bc2dA2FAfAe3603EB5"
+        }
+      ]
+    },
+    {
+      "check": "T3.2 negative control: wrong document hash must be rejected",
+      "status": "PASS",
+      "detail": "onchain=613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9 document=d121be3103007b41edf96f8262925f8c7d61894afe9a041843b631f69445bc57"
+    },
+    {
+      "check": "T4.0 discovery by log query (eth_getLogs)",
+      "status": "INFO",
+      "detail": "Not possible by design: the anchor is a plain self-transfer and emits no event (src/trustmark/infra/blockchain_connector.py build_transaction; docs/blockchain-environments.md).",
+      "evidence_type": "inspected"
+    },
+    {
+      "check": "T4.A discovery via PITS API (NOT independent)",
+      "status": "INFO",
+      "detail": "PITS returned tx hash: 0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19",
+      "depends_on": "PITS API + PostgreSQL",
+      "found_tx_hash": "0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19"
+    },
+    {
+      "check": "T4.B discovery by block scan (document hash + wallet + block window)",
+      "status": "PASS",
+      "detail": "found=0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19 blocks=44 rpc_requests=44 elapsed=18.568s window=11839700-11839780",
+      "scan": {
+        "found_tx_hash": "0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19",
+        "blocks_scanned": 44,
+        "rpc_requests": 44,
+        "elapsed_seconds": 18.568,
+        "first_block": 11839700,
+        "last_block": 11839780,
+        "errors": []
+      },
+      "precondition": "wallet address and approximate registration time must be known in advance"
+    },
+    {
+      "check": "T4.C discovery via block-explorer account history",
+      "status": "SKIPPED",
+      "detail": "Not implemented in this baseline run (requires an explorer API key and a documented API; record as a candidate follow-up)."
+    },
+    {
+      "check": "T5.1 verifier code has no PITS client/database dependency",
+      "status": "PASS",
+      "detail": "static scan of independent_verify.py imports"
+    },
+    {
+      "check": "T5.2 verification with inputs {document, tx hash, RPC URL, wallet} only",
+      "status": "FAIL",
+      "detail": "exit_code=1",
+      "verdict": {
+        "valid": false,
+        "document_sha256": "613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9",
+        "evidence": {
+          "tx_hash": "0xeb912fd2728dc79330b592684ca687374a882273a43c0a21ccb95719b052ed19",
+          "chain_id": 11155111,
+          "block_number": 11839743,
+          "block_hash": "0x2139dd2c19285fa4ea1878fbdf1483c1fb3f7e58fd26773da38c57ed2f2eed9f",
+          "timestamp_utc": "2026-10-04T03:25:24+00:00",
+          "sender": "0x3eb7d8332a8405a81dbae7bc2da2fafae3603eb5",
+          "recipient": "0x3eb7d8332a8405a81dbae7bc2da2fafae3603eb5",
+          "value_wei": 0,
+          "payload_value": "613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9",
+          "receipt_status": null,
+          "confirmations": 422632,
+          "rpc_requests": 5
+        },
+        "checks": [
+          {
+            "check": "chain_id_matches",
+            "status": "PASS",
+            "detail": "rpc=11155111 expected=11155111"
+          },
+          {
+            "check": "transaction_mined",
+            "status": "PASS",
+            "detail": "block=11839743"
+          },
+          {
+            "check": "receipt_success",
+            "status": "FAIL",
+            "detail": "status=None"
+          },
+          {
+            "check": "confirmations",
+            "status": "PASS",
+            "detail": "422632 >= 1"
+          },
+          {
+            "check": "calldata_has_value_prefix",
+            "status": "PASS",
+            "detail": ""
+          },
+          {
+            "check": "payload_is_sha256",
+            "status": "PASS",
+            "detail": ""
+          },
+          {
+            "check": "payload_equals_document_hash",
+            "status": "PASS",
+            "detail": "onchain=613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9 document=613171c873064a79d01805ba70f1cb5f4460800e46e83b8728d6bbf32b6adde9"
+          },
+          {
+            "check": "self_transfer",
+            "status": "PASS",
+            "detail": "from=0x3eb7d8332a8405a81dbae7bc2da2fafae3603eb5 to=0x3eb7d8332a8405a81dbae7bc2da2fafae3603eb5"
+          },
+          {
+            "check": "zero_value",
+            "status": "PASS",
+            "detail": "value_wei=0"
+          },
+          {
+            "check": "sender_is_expected_wallet",
+            "status": "PASS",
+            "detail": "sender=0x3eb7d8332a8405a81dbae7bc2da2fafae3603eb5 expected=0x3EB7D8332a8405a81Dbae7Bc2dA2FAfAe3603EB5"
+          }
+        ]
+      }
+    },
+    {
+      "check": "T5.3 precondition: transaction hash must be available outside PITS",
+      "status": "INFO",
+      "detail": "The tx hash was supplied from configuration. In the existing design the document does not carry it and the chain cannot be searched by document hash (see T4); outside PITS it must be published separately.",
+      "evidence_type": "analytical"
+    },
+    {
+      "check": "T5.4 institutional attribution (wallet -> institution)",
+      "status": "INFO",
+      "detail": "The chain proves which wallet sent the anchor, not which institution controls it. No on-chain or registry binding is implemented (not tested here).",
+      "evidence_type": "inspected"
+    }
+  ]
+}

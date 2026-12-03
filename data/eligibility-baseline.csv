@@ -1,8 +1,8 @@
 ec_id,configuration,status,justification,evidence_ids,assessed_on
-EC-01,AC-01 on Anvil/Sepolia,Undetermined,,,
-EC-02,AC-01 on Anvil/Sepolia,Undetermined,,,
-EC-03,AC-01 on Anvil/Sepolia,Undetermined,,,
-EC-04,AC-01 on Anvil/Sepolia,Undetermined,,,
-EC-05,AC-01 on Anvil/Sepolia,Undetermined,,,
-EC-06,AC-01 on Anvil/Sepolia,Undetermined,,,
-EC-07,AC-01 on Anvil/Sepolia,Undetermined,,,
+EC-01,AC-01 on Anvil/Sepolia,Satisfied,"SHA-256 over raw bytes is computed on register and verify and compared with the on-chain payload (inspected). Executed on Sepolia: the canonical document's hash equals the on-chain payload, a one-byte change and a wrong hash are rejected.","E-002;E-011;E-021",2026-12-03
+EC-02,AC-01 on Anvil/Sepolia,Conditionally satisfied,"Sepolia: the anchor exists on a public chain and was re-checked by this study (executed, E-020). Anvil: single-operator in-memory chain whose reset made 57 records unverifiable, so it is not tamper-evident beyond the operator (documented). Condition: public-chain anchoring only.","E-001;E-010;E-012;E-020",2026-12-03
+EC-03,AC-01 on Anvil/Sepolia,Satisfied,"Verify endpoints have no authentication dependency (inspected) and verified the canonical document without credentials on the deployed rehearsal (executed). Availability depends on the PITS server and an RPC provider.","E-004;E-018",2026-12-03
+EC-04,AC-01 on Anvil/Sepolia,Conditionally satisfied,"Decision: independent retrieval and cryptographic validation from an anchor reference is mandatory. Sepolia: met in 4 of 4 runs (executed, E-020, E-023). Conditions: the tx hash and the expected wallet must be supplied outside PITS (no on-chain index; discovery from the document alone needs wallet, approximate time and a block scan, E-022); the tested public RPC needed receipt retries (E-017). Anvil: bound to 127.0.0.1, so not independently reachable (inspected).","E-008;E-009;E-017;E-020;E-022;E-023",2026-12-03
+EC-05,AC-01 on Anvil/Sepolia,Satisfied,"Registry links document hash, tx hash, chain, block and wallet, and verify cross-checks payload and sender (inspected). PITS-reported tx hash equals the on-chain transaction for the canonical record (executed). Caveat: re-anchored legacy records have a different on-chain time.","E-003;E-013;E-019",2026-12-03
+EC-06,AC-01 on Anvil/Sepolia,Conditionally satisfied,"Publisher role enforced on register (inspected). Conditions: TEST_MODE bypass in code, hard-coded tester credentials in the public repo, and no wallet-to-institution binding. Enforcement not executed by this study.","E-005;E-006;E-007;E-009",2026-12-03
+EC-07,AC-01 on Anvil/Sepolia,Conditionally satisfied,"Backend implements registration, hashing, registry, anchoring, public verification, comparison and rejection of unauthorised registration (inspected); verify workflows were executed on the deployed rehearsal. Registration and Keycloak behaviour not executed; frontend pages inspected only.","E-004;E-005;E-015;E-018",2026-12-03
