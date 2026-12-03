@@ -1,0 +1,246 @@
+{
+  "run_utc": "2026-12-03T12:12:22.723120+00:00",
+  "chain_id": 31337,
+  "rpc_host": "http://127.0.0.1:8545",
+  "contract": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "n": 20,
+  "gas_used_per_tx": {
+    "AC-02 deploy (one-off)": [
+      260551
+    ],
+    "AC-02 setRegistrar (one-off)": [
+      47811
+    ],
+    "AC-02 register": [
+      48609,
+      48621,
+      48621,
+      48621,
+      48609,
+      48621,
+      48621,
+      48621,
+      48621,
+      48621,
+      48621,
+      48621,
+      48621,
+      48621,
+      48621,
+      48621,
+      48621,
+      48621,
+      48621,
+      48621
+    ],
+    "AC-01 calldata anchor": [
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800,
+      23800
+    ]
+  },
+  "gas_stats": {
+    "AC-02 deploy (one-off)": {
+      "count": 1,
+      "min": 260551,
+      "mean": 260551,
+      "max": 260551
+    },
+    "AC-02 setRegistrar (one-off)": {
+      "count": 1,
+      "min": 47811,
+      "mean": 47811,
+      "max": 47811
+    },
+    "AC-02 register": {
+      "count": 20,
+      "min": 48609,
+      "mean": 48619.8,
+      "max": 48621
+    },
+    "AC-01 calldata anchor": {
+      "count": 20,
+      "min": 23800,
+      "mean": 23800,
+      "max": 23800
+    }
+  },
+  "gas_context": {
+    "AC-01 calldata anchor": {
+      "calldata_bytes": 70,
+      "intrinsic_standard": 22120,
+      "intrinsic_floor_eip7623": 23800
+    },
+    "AC-02 register": {
+      "calldata_bytes": 68,
+      "intrinsic_standard": 22076,
+      "intrinsic_floor_eip7623": 23690
+    }
+  },
+  "results": [
+    {
+      "check": "SETUP deployed PitsRegistry and authorised registrar",
+      "status": "PASS",
+      "detail": "contract=0x5fbdb2315678afecb367f032d93f642f64180aa3 chain_id=31337"
+    },
+    {
+      "check": "REG registered N documents with AC-02 and AC-01",
+      "status": "PASS",
+      "detail": "N=20"
+    },
+    {
+      "check": "CT-01 register then verify (AC-02)",
+      "status": "PASS",
+      "detail": "",
+      "checks": [
+        {
+          "check": "chain_id_matches",
+          "status": "PASS",
+          "detail": "rpc=31337 expected=31337"
+        },
+        {
+          "check": "trusted_contract_has_code",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "registered_on_chain",
+          "status": "PASS",
+          "detail": "registeredAtBlock=3"
+        },
+        {
+          "check": "exactly_one_registration_event",
+          "status": "PASS",
+          "detail": "events=1"
+        },
+        {
+          "check": "event_block_matches_registered_block",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "receipt_success",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "confirmations",
+          "status": "PASS",
+          "detail": "40 >= 1"
+        },
+        {
+          "check": "tx_targets_trusted_contract",
+          "status": "PASS",
+          "detail": ""
+        },
+        {
+          "check": "calldata_matches_event",
+          "status": "PASS",
+          "detail": "transaction input equals register(hash, issuerRef)"
+        },
+        {
+          "check": "registrar_in_expected_set",
+          "status": "PASS",
+          "detail": "registrar=0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+        },
+        {
+          "check": "registrar_currently_authorised",
+          "status": "INFO",
+          "detail": "current on-chain state: True"
+        }
+      ],
+      "rpc_requests": 9
+    },
+    {
+      "check": "CT-02 modified document rejected",
+      "status": "PASS",
+      "detail": "one byte appended"
+    },
+    {
+      "check": "CT-03 unknown document not found",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "CT-04 independent retrieval (document hash + contract address only)",
+      "status": "PASS",
+      "detail": "rpc_requests=2"
+    },
+    {
+      "check": "CT-05 discovery from the document hash",
+      "status": "INFO",
+      "detail": "AC-02: 2 RPC requests (eth_call + eth_getLogs). AC-01: block scan 0-42 found=True blocks=5 rpc_requests=5",
+      "ac02_rpc_requests": 2,
+      "ac01_scan": {
+        "found_tx_hash": "0x2762bff57e6fd501d3caa3aed9ff6f922b02a4aa2116fcb3e40c6984b4b182d0",
+        "blocks_scanned": 5,
+        "rpc_requests": 5,
+        "elapsed_seconds": 0.004,
+        "first_block": 0,
+        "last_block": 42,
+        "errors": []
+      }
+    },
+    {
+      "check": "CT-06 verification without PITS API or database",
+      "status": "INFO",
+      "detail": "The verifier used only: RPC URL, contract address, document bytes, expected registrar. (Prototype has no PITS component.)",
+      "evidence_type": "inspected"
+    },
+    {
+      "check": "CT-07 duplicate registration rejected",
+      "status": "PASS",
+      "detail": "reverted_with=revert (reason not decoded); first record block 3 unchanged",
+      "reverted_with": "revert (reason not decoded)"
+    },
+    {
+      "check": "CT-08a unauthorised registrar rejected by the contract",
+      "status": "PASS",
+      "detail": "reverted_with=revert (reason not decoded); registeredAtBlock=0",
+      "reverted_with": "revert (reason not decoded)"
+    },
+    {
+      "check": "CT-08b non-owner cannot add a registrar",
+      "status": "PASS",
+      "detail": "reverted_with=revert (reason not decoded)",
+      "reverted_with": "revert (reason not decoded)"
+    },
+    {
+      "check": "CT-08c forged anchor from a non-authorised wallet",
+      "status": "PASS",
+      "detail": "AC-01 chain accepted the forged write; verifier rejects it ONLY with the expected-wallet check (rejected_with_wallet=True, accepted_without_wallet=True); AC-02 registry contains it: False"
+    },
+    {
+      "check": "CT-09 pending-state handling",
+      "status": "SKIPPED",
+      "detail": "needs a node with mining paused; not in this prototype run"
+    },
+    {
+      "check": "CT-10 concurrent registrations",
+      "status": "SKIPPED",
+      "detail": "needs the nonce-handling comparison; deferred"
+    },
+    {
+      "check": "CT-04 (AC-01) independent validation of the AC-01 anchors",
+      "status": "PASS",
+      "detail": "20/20 valid"
+    }
+  ]
+}
