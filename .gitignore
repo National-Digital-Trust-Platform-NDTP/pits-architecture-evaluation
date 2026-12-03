@@ -23,3 +23,5 @@ results/*
 .vscode/
 experiments/e1_baseline/config.yaml
 
+contracts/out/
+contracts/cache/
